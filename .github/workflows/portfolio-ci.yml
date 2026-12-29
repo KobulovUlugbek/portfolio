@@ -1,0 +1,84 @@
+name: Portfolio build and FTPS diagnostics
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: portfolio-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build
+      - run: test -s dist/index.html
+      - uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-build
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7
+
+  ftps-diagnostics:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: portfolio-build
+          path: dist
+      - name: Verify FTPS and create an encrypted full backup
+        run: python3 .github/scripts/verify-and-backup.py
+        env:
+          FTPS_SERVER: ${{ secrets.FTPS_SERVER }}
+          FTPS_USERNAME: ${{ secrets.FTPS_USERNAME }}
+          FTPS_PASSWORD: ${{ secrets.FTPS_PASSWORD }}
+          BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+      - name: Save encrypted backup
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-encrypted-backup
+          path: ${{ runner.temp }}/portfolio-backup/portfolio.tar.gz.gpg
+          if-no-files-found: error
+          retention-days: 7
+      - name: Verify read and write permissions without changing website files
+        env:
+          FTPS_SERVER: ${{ secrets.FTPS_SERVER }}
+          FTPS_USERNAME: ${{ secrets.FTPS_USERNAME }}
+          FTPS_PASSWORD: ${{ secrets.FTPS_PASSWORD }}
+        run: |
+          python3 - <<'PY'
+          import runpy
+          module = runpy.run_path(".github/scripts/verify-and-backup.py")
+          ftp = module["connect"]()
+          try:
+              root = {name for name, _ in module["entries"](ftp, "/")}
+              if "index.html" not in root or not module["PROTECTED"].issubset(root):
+                  raise RuntimeError("Unexpected remote root; no files written")
+              module["verify_write"](ftp)
+          finally:
+              ftp.quit()
+          PY

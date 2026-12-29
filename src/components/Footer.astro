@@ -1,0 +1,17 @@
+---
+import { profile } from '../data/profile';
+---
+<footer class="site-footer">
+  <div class="shell footer-inner">
+    <div>
+      <a class="brand" href="/"><span class="monogram" aria-hidden="true">UK</span>{profile.name}</a>
+      <p>Frontend-Entwickler · © {new Date().getFullYear()}</p>
+    </div>
+    <nav aria-label="Fußnavigation">
+      <a href="/projekte/">Projekte</a>
+      <a href="/kontakt/">Kontakt</a>
+      <a href="/impressum/">Impressum</a>
+      <a href="/datenschutz/">Datenschutz</a>
+    </nav>
+  </div>
+</footer>

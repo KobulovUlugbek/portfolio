@@ -1,0 +1,9 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import EducationList from '../components/EducationList.astro';
+---
+<BaseLayout title="Weiterbildung" description="Frontend-Weiterbildungen von Ulugbek Kobulov bei Developer Akademie und Alitech mit Projekten zu Angular, TypeScript und JavaScript.">
+  <PageIntro title="Weiterbildung" intro="Von den ersten JavaScript-Projekten bei Alitech zur Weiterbildung für Frontend-Webanwendungen an der Developer Akademie." />
+  <div class="shell page-body"><EducationList detailed /></div>
+</BaseLayout>

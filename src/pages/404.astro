@@ -1,0 +1,11 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+---
+<BaseLayout title="Seite nicht gefunden" description="Die aufgerufene Seite wurde nicht gefunden. Die Startseite und das Projektarchiv bieten dir einen neuen Einstieg." noindex>
+  <PageIntro title="Seite nicht gefunden" intro="Die gewünschte Seite ist unter dieser Adresse nicht verfügbar." label="Fehler 404" />
+  <div class="shell page-body actions">
+    <a class="button button-primary" href="/">Zur Startseite <span aria-hidden="true">↗</span></a>
+    <a class="button button-outline" href="/projekte/">Zum Projektarchiv</a>
+  </div>
+</BaseLayout>

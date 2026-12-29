@@ -1,0 +1,16 @@
+---
+interface Props {
+  title: string;
+  intro: string;
+  label?: string;
+  back?: boolean;
+}
+
+const { title, intro, label, back } = Astro.props;
+---
+<header class="page-intro shell">
+  {back && <a class="text-link back-link" href="/projekte/"><span aria-hidden="true">←</span> Alle Projekte</a>}
+  {label && <p class="eyebrow">{label}</p>}
+  <h1>{title}</h1>
+  <p class="lead">{intro}</p>
+</header>

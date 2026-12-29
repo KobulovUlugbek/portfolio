@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import ProjectGallery from '../../components/ProjectGallery';
+import { getPublishedProjects, projectLabel } from '../../lib/projects';
+
+const projects = await getPublishedProjects();
+const groups = [
+  { id: 'personal', title: 'Eigene Projekte' },
+  { id: 'employment', title: 'Berufliche Beiträge' },
+] as const;
+const catalog = projects.map(({ id, data }) => ({
+  id,
+  title: data.title,
+  type: data.projectType,
+  category: data.category,
+  label: projectLabel(data),
+  summary: data.summary,
+  contribution: data.myContribution,
+  technologies: data.technologies,
+}));
+---
+<BaseLayout title="Projekte" description="Eigene Frontend- und Fullstack-Anwendungen sowie berufliche Beiträge zu Veranstaltungsplattformen, Verlagswebsites und B2B-Software.">
+  <PageIntro title="Projekte" intro="Eigene Anwendungen und berufliche Entwicklungsbeiträge. Jede Projektseite zeigt, woran ich gearbeitet habe und welche Technologien dabei zum Einsatz kamen." />
+  <div class="shell archive" id="projektarchiv">
+    <ProjectGallery client:load catalog={catalog} />
+    {groups.map(({id, title}) => <section class="archive-section" aria-labelledby={`projects-${id}`} data-project-group={id}>
+      <h2 id={`projects-${id}`}>{title}</h2>
+      <div class="work-grid">{projects.filter(({data}) => data.projectType === id).map((entry) => <ProjectCard entry={entry} compact />)}</div>
+    </section>)}
+  </div>
+</BaseLayout>

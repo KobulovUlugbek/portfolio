@@ -1,0 +1,50 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import ProjectPreview from '../../components/ProjectPreview.astro';
+import { getPublishedProjects, getSafeProjectLinks, projectLabel } from '../../lib/projects';
+
+export async function getStaticPaths() {
+  const projects = await getPublishedProjects();
+  return projects.map((entry, index) => {
+    const next = projects[(index + 1) % projects.length];
+    return { params: { slug: entry.id }, props: { entry, next } };
+  });
+}
+const { entry, next } = Astro.props as { entry: CollectionEntry<'projects'>; next?: CollectionEntry<'projects'> };
+const { data } = entry;
+const { Content } = await render(entry);
+const { repositoryUrl, demoUrl, officialUrl } = getSafeProjectLinks(data);
+---
+<BaseLayout title={data.title} description={data.summary}>
+  <PageIntro title={data.title} intro={data.summary} label={projectLabel(data) + (data.archived ? ' · Archiv' : '')} back />
+  <div class="shell project-detail">
+    <div class="case-main">
+      {(data.preview || data.screenshot) && <figure class="case-figure">
+        <ProjectPreview file={data.preview} screenshot={data.screenshot} alt={data.screenshotAlt} detail />
+        <figcaption>{data.screenshot ? 'Originalansicht aus meinem früheren Portfolio' : 'Eigene Illustration zum Projekt'}</figcaption>
+      </figure>}
+      <div class="prose"><Content /></div>
+      {data.company && <p class="attribution">Beruflicher Entwicklungsbeitrag bei {data.company}. Marke, Website und Inhalte gehören den jeweiligen Rechteinhabern.</p>}
+    </div>
+    <aside class="case-sidebar" aria-label="Projektinformationen">
+      <p class="eyebrow">Meine Rolle</p>
+      <p>{data.role}</p>
+      <h2>Technologien</h2>
+      <ul class="tags">{data.technologies.map((technology) => <li>{technology}</li>)}</ul>
+      {(repositoryUrl || demoUrl || officialUrl) && <div class="case-links">
+        {repositoryUrl && <a class="text-link" href={repositoryUrl}>GitHub-Repository <span aria-hidden="true">↗</span></a>}
+        {demoUrl && <a class="text-link" href={demoUrl}>Demo ansehen <span aria-hidden="true">↗</span></a>}
+        {officialUrl && <a class="text-link" href={officialUrl}>Offizielle Website <span aria-hidden="true">↗</span></a>}
+      </div>}
+    </aside>
+  </div>
+  {next && next.id !== entry.id && <nav class="shell case-navigation" aria-label="Weitere Projekte">
+    <a class="text-link" href="/projekte/"><span aria-hidden="true">←</span> Alle Projekte</a>
+    <a class="case-next" href={`/projekte/${next.id}/`}>
+      <span class="eyebrow">Nächstes Projekt</span>
+      <span>{next.data.title} <span aria-hidden="true">↗</span></span>
+    </a>
+  </nav>}
+</BaseLayout>

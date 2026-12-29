@@ -1,0 +1,30 @@
+---
+import { experience } from '../data/experience';
+import { formatMonth } from '../lib/dates';
+import { getPublishedProjects } from '../lib/projects';
+interface Props { detailed?: boolean }
+const { detailed } = Astro.props;
+const projects = detailed ? await getPublishedProjects() : [];
+---
+<ol class="timeline">
+  {experience.map((job) => {
+    const related = projects.filter(({ id }) => job.projectIds.some((projectId) => projectId === id));
+    return <li>
+      <div class="timeline-date">
+        <time datetime={job.start}>{formatMonth(job.start)}</time>–<time datetime={job.end}>{formatMonth(job.end)}</time>
+        {detailed && <span>{job.location}</span>}
+      </div>
+      <div class="timeline-body">
+        {detailed ? <h2>{job.company}</h2> : <h3>{job.company}</h3>}
+        <p class="role">{job.role}</p>
+        <p>{job.summary}</p>
+        {detailed && <ul class="responsibilities">{job.details.map((detail) => <li>{detail}</li>)}</ul>}
+        <ul class="tags" aria-label="Technologien">{job.technologies.map((tech) => <li>{tech}</li>)}</ul>
+        {related.length > 0 && <div class="related">
+          <h3>Projektbeispiele</h3>
+          <ul>{related.map(({ id, data }) => <li><a class="text-link" href={`/projekte/${id}/`}>{data.title} <span aria-hidden="true">↗</span></a></li>)}</ul>
+        </div>}
+      </div>
+    </li>;
+  })}
+</ol>

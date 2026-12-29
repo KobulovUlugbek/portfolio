@@ -1,0 +1,40 @@
+---
+import { Image } from 'astro:assets';
+import portrait from '../assets/ulugbek-portrait.webp';
+import { profile } from '../data/profile';
+---
+<section class="hero shell" aria-labelledby="hero-title">
+  <div class="hero-copy">
+    <p class="eyebrow hero-identity" data-hero-enter>{profile.name} <span aria-hidden="true">/</span> Frontend-Entwickler</p>
+    <h1 id="hero-title" data-hero-enter>Digitale Oberflächen.<br /><span>Klar gestaltet.<br />Sauber entwickelt.</span></h1>
+    <p class="lead" data-hero-enter>{profile.hero.subtitle} {profile.hero.supporting}</p>
+    <div class="actions" data-hero-enter>
+      <a class="button button-primary" href="/projekte/">{profile.hero.primaryCta} <span aria-hidden="true">↗</span></a>
+      <a class="button button-outline" href="/kontakt/">{profile.hero.secondaryCta}</a>
+    </div>
+  </div>
+  <figure class="portrait-frame">
+    <div class="portrait-image">
+      <Image src={portrait} alt={`Porträt von ${profile.name}`} format="webp" widths={[360, 560, 760, 960]} sizes="(min-width: 1160px) 420px, (min-width: 768px) 39vw, min(100vw, 440px)" loading="eager" fetchpriority="high" />
+    </div>
+    <figcaption><span class="figure-node" aria-hidden="true"></span> {profile.name} <span class="caption-detail">Webentwicklung</span></figcaption>
+  </figure>
+</section>
+<script>
+  import { gsap } from 'gsap';
+
+  const motion = gsap.matchMedia();
+  motion.add('(prefers-reduced-motion: no-preference)', () => {
+    gsap.from('[data-hero-enter]', { opacity: 0.78, y: 8, duration: 0.4, stagger: 0.055, ease: 'power2.out', clearProps: 'opacity,transform' });
+    const reveal = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        reveal.unobserve(entry.target);
+        gsap.from(entry.target, { y: 7, opacity: 0.88, duration: 0.34, ease: 'power2.out', clearProps: 'opacity,transform' });
+      }
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('[data-reveal]').forEach((element) => reveal.observe(element));
+    return () => reveal.disconnect();
+  });
+</script>

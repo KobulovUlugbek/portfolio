@@ -1,0 +1,45 @@
+---
+import { profile } from '../data/profile';
+
+const links = [
+  { href: '/projekte/', text: 'Projekte' },
+  { href: '/ueber-mich/', text: 'Über mich' },
+  { href: '/erfahrung/', text: 'Erfahrung' },
+  { href: '/weiterbildung/', text: 'Weiterbildung' },
+  { href: '/kontakt/', text: 'Kontakt' },
+];
+const current = Astro.url.pathname;
+---
+<a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+<header class="site-header">
+  <div class="shell header-inner">
+    <a class="brand" href="/" aria-current={current === '/' ? 'page' : undefined}>
+      <span class="monogram" aria-hidden="true">UK</span>
+      <span>{profile.name}</span>
+    </a>
+    <nav class="desktop-nav" aria-label="Hauptnavigation">
+      {links.map(({href, text}) => <a href={href} class:list={{ 'nav-contact': href === '/kontakt/' }} aria-current={current === href ? 'page' : current.startsWith(href) ? 'location' : undefined}>{text}</a>)}
+    </nav>
+    <details class="mobile-nav">
+      <summary>Menü <span aria-hidden="true">☰</span></summary>
+      <nav aria-label="Mobile Hauptnavigation">
+        {links.map(({href, text}) => <a href={href} aria-current={current === href ? 'page' : current.startsWith(href) ? 'location' : undefined}>{text}</a>)}
+      </nav>
+    </details>
+  </div>
+</header>
+<script>
+  const menu = document.querySelector<HTMLDetailsElement>('.mobile-nav');
+  const toggle = menu?.querySelector('summary');
+
+  menu?.addEventListener('click', (event) => {
+    if (event.target instanceof Element && event.target.closest('a')) menu.open = false;
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && menu?.open) {
+      menu.open = false;
+      toggle?.focus();
+    }
+  });
+</script>

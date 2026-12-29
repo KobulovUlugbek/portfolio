@@ -1,0 +1,16 @@
+---
+import { education } from '../data/education';
+import { formatMonth } from '../lib/dates';
+interface Props { detailed?: boolean }
+const { detailed } = Astro.props;
+---
+<ul class="education-grid">
+  {education.map((entry) => <li>
+    <p class="eyebrow"><time datetime={entry.start}>{formatMonth(entry.start)}</time>–<time datetime={entry.end}>{formatMonth(entry.end)}</time></p>
+    {detailed ? <h2>{entry.organization}</h2> : <h3>{entry.organization}</h3>}
+    <p class="role">{entry.title}</p>
+    <p>{entry.summary}</p>
+    {detailed && entry.completedOn && <p>Abschlusszertifikat vom <time datetime={entry.completedOn}>20. September 2023</time></p>}
+    {detailed && <ul class="tags" aria-label="Schwerpunkte">{entry.topics.map((topic) => <li>{topic}</li>)}</ul>}
+  </li>)}
+</ul>

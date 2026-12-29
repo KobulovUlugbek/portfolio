@@ -1,0 +1,21 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  file?: string;
+  screenshot?: string;
+  alt?: string;
+  detail?: boolean;
+}
+
+const { file, screenshot, alt, detail } = Astro.props;
+const illustrations = import.meta.glob<string>('../assets/projects/*.svg', { query: '?url', import: 'default', eager: true });
+const screenshots = import.meta.glob<ImageMetadata>('../assets/projects/screenshots/*.webp', { import: 'default', eager: true });
+const preview = file && illustrations[`../assets/projects/${file}`];
+const photo = screenshot ? screenshots[`../assets/projects/screenshots/${screenshot}`] : undefined;
+const widths = photo && [...new Set([480, 760, detail ? 1440 : 960].map((width) => Math.min(photo.width, width)))];
+---
+{photo
+  ? <Image class="project-preview project-screenshot" src={photo} alt={alt ?? ''} widths={widths} sizes={detail ? '(min-width: 80rem) 50rem, (min-width: 48rem) 60vw, 92vw' : '(min-width: 64rem) 25rem, (min-width: 40rem) 45vw, 92vw'} loading={detail ? 'eager' : 'lazy'} decoding="async" />
+  : preview && <img class="project-preview" src={preview} alt="" width="960" height="560" loading={detail ? 'eager' : 'lazy'} decoding="async" />}

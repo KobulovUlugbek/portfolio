@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import SkillConstellation from '../components/SkillConstellation.astro';
+import ExperienceTimeline from '../components/ExperienceTimeline.astro';
+import EducationList from '../components/EducationList.astro';
+import ContactCTA from '../components/ContactCTA.astro';
+import { getFeaturedProjects } from '../lib/projects';
+
+const featured = await getFeaturedProjects();
+const selections = ['flowdesk-kanban', 'bz-ticket', 'recording-app'];
+const selected = selections.flatMap((id) => featured.filter((entry) => entry.id === id));
+const capabilities = [
+  { title: 'Frontend-Entwicklung', text: 'Wiederverwendbare Komponenten und responsive Oberflächen mit React und TypeScript.', href: '/projekte/vertriebsbutler/', example: 'Vertriebsbutler', icon: 'M3 5h18v14H3zM3 9h18m-12 3-2 2 2 2m6-4 2 2-2 2' },
+  { title: 'Websites und CMS', text: 'Individuelle WordPress-Templates, PHP-Erweiterungen und mehrstufige Formulare für Verlagswebsites.', href: '/projekte/wzo/', example: 'WZO', icon: 'M4 5h16v14H4zM4 9h16m-11 0v10m3-7h5m-5 3h5' },
+  { title: 'APIs und Datenintegration', text: 'Externe REST-Schnittstellen anbinden, Daten aufbereiten und für die Darstellung im Frontend bereitstellen.', href: '/projekte/bz-medien/', example: 'BZ.medien', icon: 'M4 3h5v5H4zm11 8h5v5h-5zM4 16h5v5H4zm2.5-8v8m0-2.5H15' },
+];
+---
+<BaseLayout title="Ulugbek Kobulov – Frontend-Entwickler" description="Ulugbek Kobulov entwickelt responsive Webanwendungen mit React und TypeScript. Projekte und berufliche Beiträge aus Frontend, Fullstack, WordPress und API-Integration." home>
+  <Hero />
+  <section class="section shell" aria-labelledby="capabilities" data-reveal>
+    <SectionHeading id="capabilities" title="Was ich umsetze" />
+    <div class="capability-grid">
+      {capabilities.map(({title, text, href, example, icon}) => <article>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" width="26" height="26"><path d={icon} /></svg>
+        <h3>{title}</h3>
+        <p>{text}</p>
+        <a class="text-link" href={href}>{example} <span aria-hidden="true">↗</span></a>
+      </article>)}
+    </div>
+  </section>
+  <section class="section shell" aria-labelledby="work-heading" data-reveal>
+    <SectionHeading id="work-heading" title="Ausgewählte Arbeiten" description="Eigene Anwendungen und Beiträge aus meiner beruflichen Praxis." href="/projekte/" linkText="Alle Projekte" />
+    <div class="work-grid">
+      {selected.map((entry) => <ProjectCard entry={entry} />)}
+    </div>
+  </section>
+  <SkillConstellation />
+  <section class="section shell" aria-labelledby="career-heading">
+    <SectionHeading id="career-heading" title="Berufserfahrung" href="/erfahrung/" linkText="Zur Berufserfahrung" />
+    <ExperienceTimeline />
+  </section>
+  <section class="section shell" aria-labelledby="education-heading">
+    <SectionHeading id="education-heading" title="Weiterbildung" href="/weiterbildung/" linkText="Zur Weiterbildung" />
+    <EducationList />
+  </section>
+  <ContactCTA />
+</BaseLayout>

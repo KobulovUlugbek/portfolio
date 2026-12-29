@@ -1,0 +1,20 @@
+---
+import { skills } from '../data/skills';
+import SectionHeading from './SectionHeading.astro';
+const groups = [
+  { title: 'Frontend', technologies: skills['Core Frontend'], example: 'Flowdesk Kanban', slug: 'flowdesk-kanban' },
+  { title: 'Frameworks und UI', technologies: skills['Frameworks and UI'], example: 'TrailerFlix', slug: 'trailerflix' },
+  { title: 'CMS, APIs und Fullstack', technologies: skills['CMS and APIs'], example: 'SignalDesk Studio', slug: 'signaldesk-studio' },
+  { title: 'Werkzeuge und Zusammenarbeit', technologies: skills.Workflow, example: 'Vertriebsbutler', slug: 'vertriebsbutler' },
+];
+---
+<section class="shell section" id="technologien" aria-labelledby="skills-heading">
+  <SectionHeading id="skills-heading" label="Technologien" title="Mein technischer Werkzeugkasten" />
+  <div class="skill-constellation">
+    {groups.map(({title, technologies, example, slug}) => <article class="skill-group">
+      <h3>{title}</h3>
+      <ul class="tags">{technologies.map((tech) => <li>{tech === 'Responsive UI' ? 'Responsive Oberflächen' : tech}</li>)}</ul>
+      <a class="text-link" href={`/projekte/${slug}/`}>{example} <span aria-hidden="true">↗</span></a>
+    </article>)}
+  </div>
+</section>

@@ -1,0 +1,11 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import ExperienceTimeline from '../components/ExperienceTimeline.astro';
+import ContactCTA from '../components/ContactCTA.astro';
+---
+<BaseLayout title="Berufserfahrung" description="Frontend-Entwicklung bei BZ.medien Digital und DIGITAL A-TEAM. Aufgaben, Technologien und Projektbeispiele im Überblick.">
+  <PageIntro title="Berufserfahrung" intro="Meine Stationen als Frontend-Entwickler in der Medienbranche und in der B2B-Softwareentwicklung." />
+  <div class="shell page-body"><ExperienceTimeline detailed /></div>
+  <ContactCTA />
+</BaseLayout>

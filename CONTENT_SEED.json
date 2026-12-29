@@ -1,0 +1,525 @@
+{
+  "metadata": {
+    "version": "V5",
+    "prepared": "2026-11-19",
+    "notice": "Source-backed content seeds, not a warranty that all websites remain live; verify owner-supplied CV and permissions before public launch."
+  },
+  "profile": {
+    "name": "Ulugbek Kobulov",
+    "role": "Frontend Developer",
+    "secondaryRole": "Fullstack Web Developer",
+    "domain": "https://ulugbek-kobulov.com/",
+    "email": "contact@ulugbek-kobulov.com",
+    "language": "de-DE",
+    "github": "https://github.com/KobulovUlugbek",
+    "linkedin": "https://www.linkedin.com/in/ulugbek-kobulov-698196287/",
+    "portraitFile": null,
+    "portraitFileStatus": "MISSING_FROM_SUPPLEMENT_PDF; owner must separately attach own portrait",
+    "hero": {
+      "eyebrow": "Frontend Engineering · Webentwicklung",
+      "name": "Ulugbek Kobulov",
+      "headline": "Digitale Oberflächen. Klar gestaltet. Sauber entwickelt.",
+      "subtitle": "Ich entwickle moderne, responsive Webanwendungen mit React, TypeScript und einem klaren Blick für Architektur, Usability und Detailqualität.",
+      "supporting": "Erfahrung aus produktiven Medien- und Webprojekten, individuellen CMS-Lösungen und API-gestützten Anwendungen.",
+      "primaryCta": "Projekte entdecken",
+      "secondaryCta": "Kontakt aufnehmen"
+    },
+    "about": [
+      "Ich entwickle moderne Weboberflächen und digitale Anwendungen mit klarer Nutzerführung, strukturierter Architektur und einem hohen Anspruch an Wartbarkeit.",
+      "Mein fachlicher Schwerpunkt liegt auf React, TypeScript und responsiven Frontends. In Unternehmensprojekten habe ich zudem mit WordPress, PHP und externen Schnittstellen gearbeitet.",
+      "Mir ist wichtig, technische Lösungen nachvollziehbar aufzubauen: mit wiederverwendbaren Komponenten, sinnvoll getrennten Verantwortlichkeiten und einer Gestaltung, die für Menschen funktioniert."
+    ],
+    "principles": [
+      {
+        "name": "Klarheit",
+        "text": "Verständliche Oberflächen, präzise Inhalte und ruhige visuelle Hierarchien."
+      },
+      {
+        "name": "Struktur",
+        "text": "Sinnvoll getrennte Komponenten und wartbare, testbare Datenflüsse."
+      },
+      {
+        "name": "Verlässlichkeit",
+        "text": "Responsive Umsetzung und konsistente Interaktionen statt oberflächlicher Effekte."
+      }
+    ]
+  },
+  "experience": [
+    {
+      "company": "BZ.medien Digital GmbH",
+      "role": "Frontend Developer",
+      "start": "2024-10",
+      "end": "2026-06",
+      "location": "Freiburg im Breisgau",
+      "technologies": [
+        "WordPress",
+        "PHP",
+        "JavaScript",
+        "TypeScript",
+        "HTML",
+        "CSS",
+        "REST APIs"
+      ],
+      "summary": "Frontend-Entwicklung für Medien-, Unternehmens- und Event-Websites, inklusive responsiver Komponenten, UI-Interaktionen, WordPress/PHP-Lösungen und Schnittstellenintegrationen.",
+      "evidence": "owner V2 brief; verify wording and dates against attached Arbeitszeugnis"
+    },
+    {
+      "company": "DIGITAL A-TEAM",
+      "role": "Frontend Developer",
+      "start": "2023-11",
+      "end": "2024-07",
+      "location": null,
+      "technologies": [
+        "React",
+        "TypeScript",
+        "Ant Design",
+        "GraphQL"
+      ],
+      "summary": "Entwicklung von UI-Komponenten und B2B-Anwendungsoberflächen im React-/TypeScript-Umfeld mit Ant Design und GraphQL.",
+      "evidence": "owner V2 brief; verify against attached employment reference"
+    }
+  ],
+  "education": [
+    {
+      "organization": "Developer Akademie",
+      "start": "2023-02",
+      "end": "2023-09",
+      "completedOn": "2023-09-20",
+      "title": "Frontend-/Softwareentwickler-Weiterbildung",
+      "summary": "Praxisnahe Weiterbildung mit Projekten zu JavaScript, TypeScript, Angular, HTML/CSS, Firebase, Git und Scrum.",
+      "detailsPending": "21 Module und über 12 Praxisprojekte nur anzeigen, wenn Zertifikat bzw. CV dies bestätigt"
+    },
+    {
+      "organization": "Alitech",
+      "start": "2022-01",
+      "end": "2023-01",
+      "title": "Projektbasierte Frontend-Weiterbildung",
+      "summary": "Projektorientierte Vertiefung in Webentwicklung, HTML/CSS, JavaScript und komponentenorientiertem Arbeiten.",
+      "detailsPending": "Genaue Beschäftigungsbezeichnung gegen CV prüfen"
+    }
+  ],
+  "skills": {
+    "Core Frontend": [
+      "JavaScript",
+      "TypeScript",
+      "React",
+      "HTML",
+      "CSS",
+      "SCSS",
+      "Tailwind CSS",
+      "Responsive UI"
+    ],
+    "Frameworks and UI": [
+      "Angular",
+      "Next.js",
+      "Vue",
+      "Ant Design",
+      "Bootstrap"
+    ],
+    "CMS and APIs": [
+      "WordPress",
+      "PHP",
+      "REST APIs",
+      "GraphQL",
+      "Firebase",
+      "Django REST Framework",
+      "Laravel"
+    ],
+    "Workflow": [
+      "Git",
+      "GitHub",
+      "Vite",
+      "Figma",
+      "Jira",
+      "Scrum",
+      "Kanban"
+    ]
+  },
+  "personalProjects": [
+    {
+      "slug": "recording-app",
+      "title": "Webbasierte Recording-App",
+      "kind": "frontend",
+      "role": "Eigenes Frontend-Projekt",
+      "summary": "Browserbasierte Anwendung für Video-, Audio- und Bildschirmaufnahmen mit flexiblen Aufnahmemodi und visuellen Hintergrundeffekten.",
+      "challenge": "Aufnahme verschiedener Medienquellen in einer nutzerfreundlichen Browseroberfläche bündeln.",
+      "contribution": "Frontend-Umsetzung von Aufnahmeoberfläche, Steuerungen und Medienoptionen.",
+      "implementation": "Die frühere Portfolioquelle beschreibt Kamera-, Bildschirm- und kombinierte Aufnahmen, Hintergrundwechsel, Blur-Effekte und browserseitiges Speichern.",
+      "technologies": [
+        "React",
+        "TypeScript",
+        "Ant Design",
+        "TensorFlow.js"
+      ],
+      "repositoryUrl": null,
+      "demoUrl": "https://ulugbek-kobulov.com/recorder/",
+      "demoVerified": false,
+      "preview": "recording.svg",
+      "featured": true,
+      "order": 30,
+      "sourceBasis": "former own portfolio Projects.tsx; candidate old demo not revalidated",
+      "published": true
+    },
+    {
+      "slug": "trailerflix",
+      "title": "TrailerFlix – API-basierte Trailer-Plattform",
+      "kind": "frontend",
+      "role": "Eigenes Frontend-Projekt",
+      "summary": "Angular-Anwendung, die Filminhalte und Trailer dynamisch aus API-Daten aufbereitet und in einer responsiven Oberfläche präsentiert.",
+      "challenge": "Strukturierte Inhalte aus einer externen API nutzbar darstellen.",
+      "contribution": "Komponentenstruktur, API-Anbindung und responsives Frontend.",
+      "implementation": "Die frühere Portfolioquelle beschreibt dynamisch aus JSON erzeugte Inhalte, Trailer, Metadaten und Kategorien.",
+      "technologies": [
+        "Angular",
+        "TypeScript",
+        "REST API",
+        "SCSS"
+      ],
+      "repositoryUrl": "https://github.com/KobulovUlugbek/TrailerFlix",
+      "demoUrl": "https://ulugbek-kobulov.com/trailerflix/",
+      "demoVerified": false,
+      "preview": "film-api.svg",
+      "featured": false,
+      "order": 40,
+      "sourceBasis": "former portfolio source; public repo URL; old demo candidate",
+      "published": true
+    },
+    {
+      "slug": "el-pollo-loco",
+      "title": "Jump, Run & Throw – OOP-Browserspiel",
+      "kind": "frontend",
+      "role": "Eigenes JavaScript-Projekt",
+      "summary": "2D-Browserspiel mit eigener Spiellogik, Kollisionserkennung und objektorientierter JavaScript-Architektur.",
+      "challenge": "Interaktive Spiellogik ohne Framework strukturiert abbilden.",
+      "contribution": "Klassenbasierte Spiellogik, Spielzustände und browserbasierte Interaktionen.",
+      "implementation": "Die frühere Portfolioquelle beschreibt Pepe, Münzen, Power-ups, Gegner und die Spielschleife.",
+      "technologies": [
+        "JavaScript",
+        "HTML",
+        "CSS",
+        "OOP"
+      ],
+      "repositoryUrl": "https://github.com/KobulovUlugbek/El-POLLO-LOCO",
+      "demoUrl": "https://ulugbek-kobulov.com/jump-and-run/",
+      "demoVerified": false,
+      "preview": "editorial.svg",
+      "featured": false,
+      "order": 60,
+      "sourceBasis": "former portfolio source; public GitHub repo",
+      "published": true
+    },
+    {
+      "slug": "join-kanban",
+      "title": "Kanban-Aufgabenverwaltung (Join)",
+      "kind": "frontend",
+      "role": "Eigenes Frontend-Projekt",
+      "summary": "Kanban-Anwendung für Aufgaben, Teamzuweisung und Drag-and-drop-Workflows mit klarer JavaScript-Struktur.",
+      "challenge": "Aufgabenplanung mit übersichtlichen Statusspalten organisieren.",
+      "contribution": "Frontend-Interaktionen, Aufgabenkarten und Aufgabenworkflow.",
+      "implementation": "Die frühere Portfolioquelle nennt Aufgabenanlage, Zuweisungen und das Verschieben zwischen Kanban-Spalten.",
+      "technologies": [
+        "JavaScript",
+        "HTML",
+        "CSS"
+      ],
+      "repositoryUrl": "https://github.com/KobulovUlugbek/Join",
+      "demoUrl": "https://ulugbek-kobulov.com/join/",
+      "demoVerified": false,
+      "preview": "kanban.svg",
+      "featured": false,
+      "order": 50,
+      "sourceBasis": "former portfolio source; public GitHub repo",
+      "published": true
+    },
+    {
+      "slug": "portfolio-2025",
+      "title": "Bisheriges Entwickler-Portfolio",
+      "kind": "frontend",
+      "role": "Persönliches Archivprojekt",
+      "summary": "Mehrsprachiges React-Portfolio mit animiertem Hero, interaktiver Skill-Darstellung und einer horizontalen Karriere-Timeline.",
+      "challenge": "Berufserfahrung und Technik in einer eigenständigen Präsentation verbinden.",
+      "contribution": "Frontend, visuelles Design, Responsivität und Animation.",
+      "implementation": "Die ältere Portfolioquelle nennt React, TypeScript, Tailwind, daisyUI, GSAP und Three.js. Die alte Domain wird durch diese neue Website ersetzt.",
+      "technologies": [
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "GSAP",
+        "Three.js"
+      ],
+      "repositoryUrl": null,
+      "demoUrl": null,
+      "demoVerified": false,
+      "preview": "editorial.svg",
+      "featured": false,
+      "order": 90,
+      "sourceBasis": "older portfolio source; no live/demo URL for old version after migration",
+      "published": true
+    },
+    {
+      "slug": "flowdesk-kanban",
+      "title": "Flowdesk Kanban – Fullstack-Aufgabenboard",
+      "kind": "fullstack",
+      "role": "Eigenes Fullstack-Projekt",
+      "summary": "Fullstack-Kanban-Board mit Django-REST-API, React-Oberfläche, Drag-and-drop sowie Aufgabenfilter und Papierkorb.",
+      "challenge": "Aufgabenverwaltung mit klarer Frontend-/API-Trennung realisieren.",
+      "contribution": "Fullstack-Demonstration mit React, TypeScript, Django REST und Task-Workflows.",
+      "implementation": "Öffentliches Repository-README dokumentiert Kanban-Status, Prioritäten, Filter und Suche, Soft Delete sowie Wiederherstellen.",
+      "technologies": [
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "Django REST Framework",
+        "Python",
+        "SQLite"
+      ],
+      "repositoryUrl": "https://github.com/KobulovUlugbek/flowdesk-kanban",
+      "demoUrl": null,
+      "demoVerified": false,
+      "preview": "kanban.svg",
+      "featured": true,
+      "order": 10,
+      "sourceBasis": "public GitHub README; do not imply production deployment",
+      "published": true
+    },
+    {
+      "slug": "signaldesk-studio",
+      "title": "SignalDesk Studio – Customer Operations Platform",
+      "kind": "fullstack",
+      "role": "Eigenes Fullstack-Bewerbungsprojekt",
+      "summary": "Fullstack-Demoplattform für Kundenservice-Prozesse mit Ticketverwaltung, CRM, Kanban und rollenbasierten Workflows.",
+      "challenge": "Eine zusammenhängende Demoarchitektur für operative Kundenservice-Funktionen aufbauen.",
+      "contribution": "Ausarbeitung und Umsetzung eines Fullstack-Demoprojekts mit KI-Unterstützung.",
+      "implementation": "Öffentliches README dokumentiert Laravel-API, React-Oberfläche, Tickets, CRM, Tasks, Wissensdatenbank, Automationen und synthetische Daten. Nicht als produktiv eingesetztes Kundensystem darstellen; vollständige E2E-Tests wurden im README nicht behauptet.",
+      "technologies": [
+        "Laravel",
+        "PHP",
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "REST API",
+        "SQLite"
+      ],
+      "repositoryUrl": "https://github.com/KobulovUlugbek/SignalDesk",
+      "demoUrl": null,
+      "demoVerified": false,
+      "preview": "fullstack.svg",
+      "featured": true,
+      "order": 20,
+      "sourceBasis": "public GitHub README; AI-assisted demo, not real customer production system",
+      "published": true
+    }
+  ],
+  "professionalReferences": [
+    {
+      "slug": "bz-ticket",
+      "title": "BZ-Ticket – Eventplattform",
+      "role": "Frontend-Entwicklung im Rahmen der Anstellung",
+      "company": "BZ.medien Digital GmbH",
+      "summary": "Responsive Eventansichten, Navigation und wiederverwendbare UI-Module für eine regionale Ticket- und Eventplattform.",
+      "contribution": "Entwicklung und Umsetzung von Frontend-Komponenten, Eventansichten und Interaktionen im beruflichen Kontext.",
+      "technologies": [
+        "JavaScript",
+        "HTML",
+        "CSS",
+        "Responsive UI"
+      ],
+      "officialUrl": "https://bz-ticket.de/",
+      "officialUrlVerified": true,
+      "preview": "event.svg",
+      "featured": true,
+      "order": 100,
+      "kind": "employment",
+      "sourceBasis": "owner V2/V4 brief; exact personal contribution should be checked against owner CV/employment references",
+      "published": true
+    },
+    {
+      "slug": "der-sonntag",
+      "title": "Der Sonntag",
+      "role": "Beruflicher Webentwicklungsbeitrag",
+      "company": "BZ.medien Digital GmbH",
+      "summary": "Responsive Weboberflächen und individuelle Komponenten für eine regionale Medienwebsite.",
+      "contribution": "Arbeit an WordPress-/PHP-/JavaScript-basierten Webbausteinen im beruflichen Team.",
+      "technologies": [
+        "WordPress",
+        "PHP",
+        "JavaScript",
+        "CSS"
+      ],
+      "officialUrl": "https://der-sonntag.de/",
+      "officialUrlVerified": false,
+      "preview": "editorial.svg",
+      "featured": false,
+      "order": 120,
+      "kind": "employment",
+      "sourceBasis": "owner V2/V4 brief; exact personal contribution should be checked against owner CV/employment references",
+      "published": true
+    },
+    {
+      "slug": "freiburger-wochenbericht",
+      "title": "Freiburger Wochenbericht",
+      "role": "Beruflicher Webentwicklungsbeitrag",
+      "company": "BZ.medien Digital GmbH",
+      "summary": "Frontend- und Template-Arbeit für das frühere Webangebot des Freiburger Wochenberichts.",
+      "contribution": "Unterstützung von responsiven Website-Bausteinen und CMS-Frontend im Rahmen der Anstellung.",
+      "technologies": [
+        "WordPress",
+        "PHP",
+        "JavaScript",
+        "CSS"
+      ],
+      "officialUrl": "https://freiburger-wochenbericht.de/",
+      "officialUrlVerified": false,
+      "preview": "editorial.svg",
+      "featured": false,
+      "order": 155,
+      "kind": "employment",
+      "sourceBasis": "owner V2/V4 brief; exact personal contribution should be checked against owner CV/employment references",
+      "published": true
+    },
+    {
+      "slug": "wzo",
+      "title": "WZO – Medien- und Verlagswebsites",
+      "role": "Beruflicher Webentwicklungsbeitrag",
+      "company": "BZ.medien Digital GmbH",
+      "summary": "Frontend-Arbeit an Medien- und Werbeangeboten mit responsiven Webbausteinen.",
+      "contribution": "Entwicklung und Anpassung von UI- und CMS-Komponenten im Verlagsumfeld.",
+      "technologies": [
+        "WordPress",
+        "PHP",
+        "JavaScript",
+        "CSS"
+      ],
+      "officialUrl": "https://wzo.de/",
+      "officialUrlVerified": true,
+      "preview": "editorial.svg",
+      "featured": false,
+      "order": 130,
+      "kind": "employment",
+      "sourceBasis": "owner V2/V4 brief; exact personal contribution should be checked against owner CV/employment references",
+      "published": true
+    },
+    {
+      "slug": "bz-medien",
+      "title": "BZ.medien – Recruiting- und API-Integration",
+      "role": "Beruflicher Integrationsbeitrag",
+      "company": "BZ.medien Digital GmbH",
+      "summary": "Technische Anbindung und Aufbereitung von Recruiting-Inhalten mit PHP und externen REST-Schnittstellen.",
+      "contribution": "Arbeit an Schnittstellenanbindung, Datentransformation und Caching im beruflichen Rahmen.",
+      "technologies": [
+        "PHP",
+        "REST API",
+        "WordPress",
+        "Caching"
+      ],
+      "officialUrl": "https://bz-medien.de/",
+      "officialUrlVerified": false,
+      "preview": "fullstack.svg",
+      "featured": false,
+      "order": 140,
+      "kind": "employment",
+      "sourceBasis": "owner V2/V4 brief; exact personal contribution should be checked against owner CV/employment references",
+      "published": true
+    },
+    {
+      "slug": "jobstartboerse",
+      "title": "Job-Start-Börse",
+      "role": "Beruflicher Webentwicklungsbeitrag",
+      "company": "BZ.medien Digital GmbH",
+      "summary": "Weboberflächen und integrationsbezogene Funktionen für ein Ausbildungs- und Karrieremesse-Angebot.",
+      "contribution": "Arbeit an responsiven Frontend-Bereichen und integrationsnahen PHP-/Datenfunktionen entsprechend den verfügbaren Eigentümerangaben.",
+      "technologies": [
+        "PHP",
+        "JavaScript",
+        "REST API",
+        "WordPress"
+      ],
+      "officialUrl": "https://www.jobstartboerse.de/",
+      "officialUrlVerified": true,
+      "preview": "event.svg",
+      "featured": true,
+      "order": 110,
+      "kind": "employment",
+      "sourceBasis": "owner V2/V4 brief; exact personal contribution should be checked against owner CV/employment references",
+      "published": true
+    },
+    {
+      "slug": "markthalle-freiburg",
+      "title": "Markthalle Freiburg",
+      "role": "Beruflicher Frontend-Beitrag",
+      "company": "BZ.medien Digital GmbH",
+      "summary": "Ausgewählte Frontend- und Layout-Arbeiten an einer öffentlichen Website.",
+      "contribution": "Unterstützung responsiver Darstellungen und Webkomponenten im Rahmen der Tätigkeit.",
+      "technologies": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "officialUrl": "https://markthalle-freiburg.de/",
+      "officialUrlVerified": false,
+      "preview": "editorial.svg",
+      "featured": false,
+      "order": 160,
+      "kind": "employment",
+      "sourceBasis": "owner V2/V4 brief; exact personal contribution should be checked against owner CV/employment references",
+      "published": true
+    },
+    {
+      "slug": "orangebox",
+      "title": "OrangeBox.media",
+      "role": "Beruflicher Frontend-Beitrag",
+      "company": "BZ.medien Digital GmbH",
+      "summary": "Frontend-Umsetzung einer visuell ausgerichteten Agentur-Website mit responsiven Komponenten.",
+      "contribution": "Arbeit an statischen und interaktiven Frontend-Bausteinen im Rahmen der beruflichen Tätigkeit.",
+      "technologies": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Responsive UI"
+      ],
+      "officialUrl": "https://orangebox.media/",
+      "officialUrlVerified": true,
+      "preview": "fullstack.svg",
+      "featured": true,
+      "order": 115,
+      "kind": "employment",
+      "sourceBasis": "owner V2/V4 brief; exact personal contribution should be checked against owner CV/employment references",
+      "published": true
+    },
+    {
+      "slug": "vertriebsbutler",
+      "title": "Vertriebsbutler – B2B-Anwendung",
+      "role": "Frontend-Entwicklung im B2B-Kontext",
+      "company": "DIGITAL A-TEAM",
+      "summary": "React- und TypeScript-basierte UI-Arbeit im Umfeld einer Business-Anwendung.",
+      "contribution": "Entwicklung von Frontend-Funktionen und komponentenbasierten Oberflächen unter Einsatz von React, TypeScript, Ant Design und GraphQL.",
+      "technologies": [
+        "React",
+        "TypeScript",
+        "Ant Design",
+        "GraphQL"
+      ],
+      "officialUrl": null,
+      "officialUrlVerified": false,
+      "preview": "fullstack.svg",
+      "featured": false,
+      "order": 170,
+      "kind": "employment",
+      "sourceBasis": "owner V2/V4 brief; exact personal contribution should be checked against owner CV/employment references",
+      "published": true
+    }
+  ],
+  "knownExternalStatus": {
+    "github": "known public profile",
+    "linkedin": "confirmed by previous portfolio source",
+    "oldPortfolio": "not reliably crawler-readable",
+    "oldDemoLinks": "candidates from previous portfolio source; unverified"
+  },
+  "rightsPolicy": {
+    "publicEmployerScreenshotWithoutPermission": false,
+    "publicEmployerCodeWithoutPermission": false,
+    "unredactedWorkReferencePublic": false,
+    "legalPagesComplete": false,
+    "portraitEmbeddedInSupplementPdf": false
+  }
+}

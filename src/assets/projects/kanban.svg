@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" role="img" aria-label="Original abstract illustration: kanban task board">
+<defs><linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#11161c"/><stop offset="1" stop-color="#1d252d"/></linearGradient><linearGradient id="accent" x1="0" x2="1"><stop stop-color="#d1b187"/><stop offset="1" stop-color="#8be4c4"/></linearGradient></defs>
+<rect width="960" height="560" fill="#0b0e12"/>
+<rect x="55" y="48" width="850" height="465" rx="26" fill="url(#bg)" stroke="#36414c" stroke-width="2"/>
+<rect x="55" y="48" width="850" height="48" rx="26" fill="#222c34"/>
+<circle cx="94" cy="73" r="6" fill="#d1b187"/><circle cx="117" cy="73" r="6" fill="#8be4c4"/><circle cx="140" cy="73" r="6" fill="#aeb4bb"/>
+<text x="818" y="77" font-size="17" text-anchor="end" fill="#aeb4bb" font-family="Arial, sans-serif">ULUGBEK / PORTFOLIO</text>
+<g font-family="Arial, sans-serif" font-size="19" fill="#e8e9e8"><text x="112" y="153">PLANNED</text><text x="390" y="153">IN PROGRESS</text><text x="662" y="153">DONE</text></g><g fill="#242e37" stroke="#465463"><rect x="105" y="174" width="245" height="222" rx="12"/><rect x="372" y="174" width="245" height="222" rx="12"/><rect x="639" y="174" width="215" height="222" rx="12"/></g><g fill="#33414b"><rect x="126" y="192" width="204" height="56" rx="8"/><rect x="126" y="261" width="204" height="56" rx="8"/><rect x="393" y="192" width="204" height="66" rx="8"/><rect x="660" y="192" width="173" height="66" rx="8"/></g><g stroke="#d1b187" stroke-width="7" stroke-linecap="round"><path d="M143 213h111m-111 23h68m267-23h93m-93 25h66"/></g><g stroke="#8be4c4" stroke-width="7" stroke-linecap="round"><path d="M679 217h99m-99 25h63"/></g>
+<text x="88" y="482" fill="#98a5ae" font-size="17" font-family="Arial, sans-serif">ILLUSTRATION · NOT AN APPLICATION SCREENSHOT</text>
+</svg>

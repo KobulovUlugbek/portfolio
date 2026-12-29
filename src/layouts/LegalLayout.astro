@@ -1,0 +1,15 @@
+---
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  html: string;
+}
+const { title, description, html } = Astro.props;
+---
+<BaseLayout title={title} description={description}>
+  <article class="shell legal-page">
+    <div class="prose legal-copy"><Fragment set:html={html} /></div>
+  </article>
+</BaseLayout>

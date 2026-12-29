@@ -1,0 +1,27 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import ProjectPreview from './ProjectPreview.astro';
+import { projectLabel } from '../lib/projects';
+interface Props {
+  entry: CollectionEntry<'projects'>;
+  compact?: boolean;
+}
+const { entry, compact } = Astro.props;
+const { id, data } = entry;
+const href = `/projekte/${id}/`;
+---
+<article class:list={['project-card', { 'project-card-compact': compact }]} data-project={id}>
+  {(data.preview || data.screenshot) && <div class="project-visual"><ProjectPreview file={data.preview} screenshot={data.screenshot} alt={data.screenshotAlt} /></div>}
+  <div class="project-copy">
+    <p class="project-label">{projectLabel(data)}{data.archived && ' · Archiv'}</p>
+    <h3><a href={href}>{data.title}</a></h3>
+    <p class="project-summary">{data.summary}</p>
+    <ul class="tags" aria-label="Technologien">
+      {data.technologies.slice(0, 3).map((technology) => <li>{technology}</li>)}
+    </ul>
+    <div class="card-actions">
+      <a class="text-link" href={href} aria-label={`Details zu ${data.title}`}>Zum Projekt <span aria-hidden="true">↗</span></a>
+      {compact && <button class="quick-trigger" type="button" data-quick={id} aria-label={`Kurzansicht zu ${data.title}`} hidden>Kurzansicht</button>}
+    </div>
+  </div>
+</article>

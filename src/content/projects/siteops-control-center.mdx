@@ -1,0 +1,52 @@
+---
+title: SiteOps Control Center
+summary: Interaktive Webanwendung zur Verwaltung von Websites, Kunden, Wartungsaufgaben und Aufwänden. Entwickelt als eigenständige, KI-gestützte Referenzanwendung mit fiktiven Daten.
+projectType: personal
+category: fullstack
+role: KI-gestütztes Eigenprojekt · Fullstack-Referenz
+myContribution: "Eigenständiges Referenzprojekt mit KI-Unterstützung: responsive Oberfläche, typisiertes Domänenmodell, REST-API, lokale SQLite-Datenhaltung, Tests und automatisierter Demo-Build."
+technologies:
+- React
+- TypeScript
+- Astro
+- Node.js
+- SQLite
+- REST API
+- GitHub Actions
+published: true
+featured: true
+archived: false
+order: 1
+screenshot: siteops-live.webp
+screenshotAlt: "Tatsächliche SiteOps-Demo mit Website-Zuständen, Aufgabenübersicht, fiktiven Kundendaten und Auswertung des Aufwands"
+previewType: owner-image
+repositoryUrl: https://github.com/KobulovUlugbek/siteops-control-center
+demoUrl: https://kobulovulugbek.github.io/siteops-control-center/
+demoVerified: true
+officialUrlVerified: false
+sourceBasis: Own public repository, live GitHub Pages demo and successful CI verified December 30 2026
+---
+
+## Ausgangspunkt
+
+Agenturen und Freelancer betreuen oft mehrere Websites parallel. Wartung, Fehlerbehebung, Kundeninformationen und erfasste Aufwände müssen übersichtlich zusammenlaufen. SiteOps zeigt, wie ein zentraler Arbeitsbereich für solche Aufgaben aussehen kann.
+
+## Was die Anwendung kann
+
+- Websites, Kunden und Aufgaben anlegen und bearbeiten
+- Aufgaben nach Status, Priorität und Kategorie filtern
+- Website-Zustände manuell erfassen und Aufwände auswerten
+- Gefilterte Daten als CSV exportieren
+- Responsive Oberfläche mit eigener Navigation und Tastaturbedienung
+
+## Technische Umsetzung
+
+Die statische Astro-Anwendung integriert React und ein typisiertes TypeScript-Domänenmodell. Die öffentliche Demo speichert ausschließlich fiktive Arbeitsbereichsdaten lokal im Browser. Eine separat lokal ausführbare Node.js-REST-API mit SQLite, Eingabevalidierung und Konflikterkennung ist im Repository enthalten.
+
+## Qualität und Nachweis
+
+Der GitHub-Actions-Workflow prüft automatisierte Tests, TypeScript und den Produktionsbuild vor der Veröffentlichung der Demo. Sieben automatisierte Domain- und API-Tests waren beim geprüften Build erfolgreich.
+
+## Status und Grenzen
+
+SiteOps ist ein KI-gestütztes Eigenprojekt, kein Kundenauftrag und kein produktiv eingesetztes Monitoring-System. Die Website-Zustände werden manuell gepflegt; die öffentliche Demo hat keine echte Anmeldung, keine Mandantentrennung und keine produktive Serveranbindung. Für einen realen Einsatz müssten diese Funktionen und Sicherheitsanforderungen separat umgesetzt werden.

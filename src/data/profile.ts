@@ -1,6 +1,6 @@
 export const profile = {
   "name": "Ulugbek Kobulov",
-  "role": "Frontend Developer",
+  "role": "Freelance Frontend & Fullstack Developer",
   "secondaryRole": "Fullstack Web Developer",
   "domain": "https://ulugbek-kobulov.com/",
   "email": "contact@ulugbek-kobulov.com",
@@ -8,13 +8,13 @@ export const profile = {
   "github": "https://github.com/KobulovUlugbek",
   "linkedin": "https://www.linkedin.com/in/ulugbek-kobulov-698196287/",
   "hero": {
-    "eyebrow": "Frontend Engineering · Webentwicklung",
+    "eyebrow": "Freelance · Remote DE/CH",
     "name": "Ulugbek Kobulov",
-    "headline": "Frontend-Entwicklung mit Struktur und Sinn für Design.",
-    "subtitle": "Ich entwickle responsive Webanwendungen mit React und TypeScript und verbinde sie mit CMS und Schnittstellen.",
-    "supporting": "Meine Arbeit reicht von regionalen Medienplattformen bis zu eigenen Fullstack-Anwendungen.",
-    "primaryCta": "Projekte entdecken",
-    "secondaryCta": "Kontakt aufnehmen"
+    "headline": "Webentwicklung für anspruchsvolle Projekte.",
+    "subtitle": "Ich unterstütze Unternehmen und Agenturen mit React, TypeScript und WordPress – vom gezielten Bugfix bis zur komplexen Webanwendung.",
+    "supporting": "Seit Oktober 2026 freiberuflich tätig und offen für neue Projekte.",
+    "primaryCta": "Projekt anfragen",
+    "secondaryCta": "Arbeiten ansehen"
   },
   "about": [
     "Ich entwickle moderne Weboberflächen und digitale Anwendungen mit klarer Nutzerführung, strukturierter Architektur und einem hohen Anspruch an Wartbarkeit.",

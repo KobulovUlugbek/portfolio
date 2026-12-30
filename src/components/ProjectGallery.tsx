@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 
 type Category = 'frontend' | 'fullstack' | 'cms' | 'integration';
-type Filter = 'all' | 'frontend' | 'fullstack' | 'employment';
+type Filter = 'all' | 'frontend' | 'fullstack' | 'cms' | 'integration' | 'employment';
 
 interface Project {
   id: string;
@@ -18,6 +18,8 @@ const filters: { id: Filter; label: string }[] = [
   { id: 'all', label: 'Alle' },
   { id: 'frontend', label: 'Frontend' },
   { id: 'fullstack', label: 'Fullstack' },
+  { id: 'cms', label: 'WordPress & CMS' },
+  { id: 'integration', label: 'Integration' },
   { id: 'employment', label: 'Berufliche Beiträge' },
 ];
 

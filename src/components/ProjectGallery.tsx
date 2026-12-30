@@ -37,7 +37,8 @@ export default function ProjectGallery({ catalog }: { catalog: Project[] }) {
   const trigger = useRef<HTMLButtonElement>(null);
   const words = normalize(query.trim()).split(/\s+/u);
   const matches = catalog.filter((project) => {
-    if (filter !== 'all' && filter !== project.type && filter !== project.category) return false;
+    const matchesCategory = filter === project.category || (filter === 'cms' && project.technologies.some((technology) => /\b(wordpress|cms)\b/i.test(technology)));
+    if (filter !== 'all' && filter !== project.type && !matchesCategory) return false;
     const haystack = normalize([project.title, project.label, project.summary, project.contribution, ...project.technologies].join(' '));
     return words.every((word) => haystack.includes(word));
   });

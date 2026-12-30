@@ -26,6 +26,13 @@ const { repositoryUrl, demoUrl, officialUrl } = getSafeProjectLinks(data);
         <figcaption>{data.screenshot ? data.demoVerified && data.projectType === 'personal' ? 'Tatsächlicher Screenshot der öffentlich zugänglichen Demo · fiktive Daten' : 'Originalansicht aus meinem früheren Portfolio' : 'Eigene Illustration zum Projekt'}</figcaption>
       </figure>}
       <div class="prose"><Content /></div>
+      {data.gallery.length > 0 && <section class="case-gallery" aria-labelledby="gallery-heading">
+        <h2 id="gallery-heading">Weitere Einblicke</h2>
+        {data.gallery.map(({file, alt, caption}) => <figure>
+          <ProjectPreview screenshot={file} alt={alt} detail />
+          <figcaption>{caption}</figcaption>
+        </figure>)}
+      </section>}
       {data.company && <p class="attribution">Beruflicher Entwicklungsbeitrag bei {data.company}. Marke, Website und Inhalte gehören den jeweiligen Rechteinhabern.</p>}
     </div>
     <aside class="case-sidebar" aria-label="Projektinformationen">
@@ -48,3 +55,11 @@ const { repositoryUrl, demoUrl, officialUrl } = getSafeProjectLinks(data);
     </a>
   </nav>}
 </BaseLayout>
+
+<style>
+  .case-gallery { display: grid; gap: 1.5rem; margin-block: 2rem; }
+  .case-gallery h2 { margin: 0; }
+  .case-gallery figure { min-width: 0; margin: 0; }
+  .case-gallery figure :global(img) { display: block; width: auto; max-width: 100%; height: auto; aspect-ratio: auto; object-fit: contain; border-radius: 0.75rem; }
+  .case-gallery figcaption { margin-top: 0.6rem; font-size: 0.875rem; }
+</style>

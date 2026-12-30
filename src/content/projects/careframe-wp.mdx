@@ -1,0 +1,67 @@
+---
+title: Careframe – WordPress-Wartungscockpit
+summary: WordPress-Inventar, Update-Auswertung, Wartungscheckliste und dokumentierte Planung mit einem echten schreibgeschützten PHP-Plugin. KI-gestütztes Eigenprojekt mit interaktiver Demo.
+projectType: personal
+category: cms
+role: KI-gestütztes Eigenprojekt · WordPress- und Fullstack-Referenz
+myContribution: "Eigenständiges Referenzprojekt mit KI-Unterstützung: WordPress-Inventar-Plugin in PHP, geschützte REST-Schnittstelle, validierter JSON-Import, responsives React-/TypeScript-Dashboard und automatisierte Integrationstests."
+technologies:
+- WordPress
+- PHP
+- React
+- TypeScript
+- REST API
+- Vite
+- MySQL
+- Docker
+- Playwright
+- GitHub Actions
+published: true
+featured: true
+archived: false
+order: 2
+screenshot: careframe-dashboard.webp
+screenshotAlt: "Tatsächliche Desktop-Browseransicht des Careframe-Wartungscockpits mit den fiktiven Website-Beständen, Update-Kennzahlen und Filter"
+gallery:
+- file: careframe-inventory.webp
+  alt: "Tatsächliche Browseransicht der WordPress-Inventardetails mit Core- und Plugin-Updates"
+  caption: "Inventardetails mit gemeldeten Zielversionen · echte Testaufnahme"
+- file: careframe-plan.webp
+  alt: "Tatsächliche Browseraufnahme des Wartungsplans mit bestätigter Checkliste und dokumentiertem fiktivem Ergebnis"
+  caption: "Manuelle Backup-, Staging- und Rollback-Checkliste · echte Testaufnahme"
+- file: careframe-mobile.webp
+  alt: "Tatsächliche mobile Browseransicht von Careframe"
+  caption: "Mobile Dashboard-Ansicht (390 Pixel) · echte Testaufnahme"
+previewType: owner-image
+repositoryUrl: https://github.com/KobulovUlugbek/careframe-wp
+demoUrl: https://kobulovulugbek.github.io/careframe-wp/
+demoVerified: true
+officialUrlVerified: false
+sourceBasis: Own public repository, verified GitHub Actions run 52851942741 and public Pages demo
+---
+
+## Ausgangspunkt
+
+Updates an WordPress-Websites sollten nicht blind ausgeführt werden. Eine nachvollziehbare Bestandsaufnahme, eine abgestimmte Vorbereitung und ein dokumentiertes Ergebnis helfen, Wartungsarbeiten strukturiert zu planen. Careframe bildet diese Abläufe mit einer geschützten Datenanbindung und einer davon getrennten Oberfläche ab.
+
+## Funktionen
+
+- Website-Inventar mit WordPress-, PHP-, Plugin- und Theme-Versionen sowie gemeldeten Updates
+- Suche, Statusfilter, Update-Verteilung und Konfigurationshinweise aus dem vorliegenden Export
+- Eigenes PHP-Plugin mit Administrator-geschützter REST-Schnittstelle und JSON-Download per Nonce
+- Validierter lokaler Import mit Erkennung doppelter und veralteter Bestandsaufnahmen
+- Wartungspläne mit manueller Backup-, Staging- und Rollback-Checkliste, Ergebnisdokumentation und JSON-Export
+
+## Architektur und technische Entscheidungen
+
+Das WordPress-Plugin liest die installierten Komponenten und die bereits vorhandenen WordPress-Update-Transients. Es enthält keine schreibende REST-Route und führt selbstständig keine Updates durch. Der Download ist durch Administratorberechtigung und Nonce abgesichert; die REST-Inventarroute erfordert Administratorrechte.
+
+Die interaktive Oberfläche ist mit React und TypeScript umgesetzt. Exporte werden anhand eines typisierten Domänenmodells validiert und ausschließlich im lokalen Browser gespeichert. Die öffentliche Demo ist mit fiktiven Bestandsdaten ausgestattet und verbindet sich mit keiner WordPress-Installation.
+
+## Qualität und Nachweis
+
+Der [vollständige GitHub-Actions-Lauf](https://github.com/KobulovUlugbek/careframe-wp/actions/runs/52851942741) hat TypeScript, zehn Domänen-Tests, den Produktionsbuild, PHP-Syntaxprüfungen und fünf responsive Browserprüfungen (320, 390, 768, 1024 und 1440 Pixel) bestanden. Ein echter WordPress-/MySQL-Integrationstest bestätigt die Aktivierung des PHP-Plugins, den autorisierten Administrator-Export, die Ablehnung anonymer Nutzer und Subscriber sowie das Fehlen einer POST-Route. Die Screenshots stammen aus den tatsächlich gerenderten Browserprüfungen.
+
+## Status und Grenzen
+
+Careframe ist ein KI-gestütztes Eigenprojekt, kein Kundenauftrag und kein produktiv eingesetztes Wartungssystem. Update-Daten basieren auf dem vorhandenen WordPress-Cache; Konfigurationshinweise sind keine Sicherheits-, SEO- oder Barrierefreiheitsprüfung. Wartungsbestätigungen sind manuelle Angaben, keine automatische Ausführung. Das Plugin unterstützt Single-Site-Installationen. Ein professioneller Einsatz erfordert unter anderem einen unabhängigen Security-Review, Datenschutzprüfung, Betriebsüberwachung und Wiederherstellungstests.

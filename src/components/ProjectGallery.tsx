@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 
 type Category = 'frontend' | 'fullstack' | 'cms' | 'integration';
-type Filter = 'all' | 'frontend' | 'fullstack' | 'employment';
+type Filter = 'all' | 'frontend' | 'fullstack' | 'cms' | 'integration' | 'employment';
 
 interface Project {
   id: string;
@@ -18,6 +18,8 @@ const filters: { id: Filter; label: string }[] = [
   { id: 'all', label: 'Alle' },
   { id: 'frontend', label: 'Frontend' },
   { id: 'fullstack', label: 'Fullstack' },
+  { id: 'cms', label: 'WordPress & CMS' },
+  { id: 'integration', label: 'Integration' },
   { id: 'employment', label: 'Berufliche Beiträge' },
 ];
 
@@ -35,7 +37,8 @@ export default function ProjectGallery({ catalog }: { catalog: Project[] }) {
   const trigger = useRef<HTMLButtonElement>(null);
   const words = normalize(query.trim()).split(/\s+/u);
   const matches = catalog.filter((project) => {
-    if (filter !== 'all' && filter !== project.type && filter !== project.category) return false;
+    const matchesCategory = filter === project.category || (filter === 'cms' && project.technologies.some((technology) => /\b(wordpress|cms)\b/i.test(technology)));
+    if (filter !== 'all' && filter !== project.type && !matchesCategory) return false;
     const haystack = normalize([project.title, project.label, project.summary, project.contribution, ...project.technologies].join(' '));
     return words.every((word) => haystack.includes(word));
   });

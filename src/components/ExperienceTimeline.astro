@@ -11,7 +11,7 @@ const projects = detailed ? await getPublishedProjects() : [];
     const related = projects.filter(({ id }) => job.projectIds.some((projectId) => projectId === id));
     return <li>
       <div class="timeline-date">
-        <time datetime={job.start}>{formatMonth(job.start)}</time>–<time datetime={job.end}>{formatMonth(job.end)}</time>
+        <time datetime={job.start}>{formatMonth(job.start)}</time>–{job.end ? <time datetime={job.end}>{formatMonth(job.end)}</time> : <span class="current-job">Heute</span>}
         {detailed && <span>{job.location}</span>}
       </div>
       <div class="timeline-body">

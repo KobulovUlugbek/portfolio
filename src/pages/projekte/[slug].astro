@@ -23,7 +23,7 @@ const { repositoryUrl, demoUrl, officialUrl } = getSafeProjectLinks(data);
     <div class="case-main">
       {(data.preview || data.screenshot) && <figure class="case-figure">
         <ProjectPreview file={data.preview} screenshot={data.screenshot} alt={data.screenshotAlt} detail />
-        <figcaption>{data.screenshot ? 'Originalansicht aus meinem früheren Portfolio' : 'Eigene Illustration zum Projekt'}</figcaption>
+        <figcaption>{data.screenshot ? entry.id === 'siteops-control-center' ? 'Tatsächlicher Screenshot der öffentlich zugänglichen Demo · fiktive Daten' : 'Originalansicht aus meinem früheren Portfolio' : 'Eigene Illustration zum Projekt'}</figcaption>
       </figure>}
       <div class="prose"><Content /></div>
       {data.company && <p class="attribution">Beruflicher Entwicklungsbeitrag bei {data.company}. Marke, Website und Inhalte gehören den jeweiligen Rechteinhabern.</p>}

@@ -3,48 +3,82 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import ProjectCard from '../components/ProjectCard.astro';
+import ProjectPreview from '../components/ProjectPreview.astro';
 import SkillConstellation from '../components/SkillConstellation.astro';
-import ExperienceTimeline from '../components/ExperienceTimeline.astro';
-import EducationList from '../components/EducationList.astro';
 import ContactCTA from '../components/ContactCTA.astro';
-import { getFeaturedProjects } from '../lib/projects';
+import { getPublishedProjects, getSafeProjectLinks } from '../lib/projects';
 
-const featured = await getFeaturedProjects();
-const selections = ['flowdesk-kanban', 'bz-ticket', 'recording-app'];
-const selected = selections.flatMap((id) => featured.filter((entry) => entry.id === id));
-const capabilities = [
-  { title: 'Frontend-Entwicklung', text: 'Wiederverwendbare Komponenten und responsive Oberflächen mit React und TypeScript.', href: '/projekte/vertriebsbutler/', example: 'Vertriebsbutler', icon: 'M3 5h18v14H3zM3 9h18m-12 3-2 2 2 2m6-4 2 2-2 2' },
-  { title: 'Websites und CMS', text: 'Individuelle WordPress-Templates, PHP-Erweiterungen und mehrstufige Formulare für Verlagswebsites.', href: '/projekte/wzo/', example: 'WZO', icon: 'M4 5h16v14H4zM4 9h16m-11 0v10m3-7h5m-5 3h5' },
-  { title: 'APIs und Datenintegration', text: 'Externe REST-Schnittstellen anbinden, Daten aufbereiten und für die Darstellung im Frontend bereitstellen.', href: '/projekte/bz-medien/', example: 'BZ.medien', icon: 'M4 3h5v5H4zm11 8h5v5h-5zM4 16h5v5H4zm2.5-8v8m0-2.5H15' },
+const projects = await getPublishedProjects();
+const flagship = projects.find(({ id }) => id === 'siteops-control-center');
+const selected = ['bz-ticket', 'vertriebsbutler', 'flowdesk-kanban'].flatMap((id) => projects.filter((entry) => entry.id === id));
+const services = [
+  { title: 'Webanwendungen & Frontend', text: 'Responsive, zugängliche Benutzeroberflächen, Dashboards und komplexe B2B-Anwendungen mit React, TypeScript, Angular oder Astro.', tech: 'React · TypeScript · Angular', icon: 'M3 5h18v14H3zM3 9h18m-12 3-2 2 2 2m6-4 2 2-2 2' },
+  { title: 'WordPress & CMS', text: 'Updates, technische Wartung, individuelle Templates, Formulare und gezielte Erweiterungen bestehender WordPress-Websites.', tech: 'WordPress · PHP · JavaScript', icon: 'M4 5h16v14H4zM4 9h16m-11 0v10m3-7h5m-5 3h5' },
+  { title: 'Relaunch & Website-Neubau', text: 'Von der Seitenstruktur bis zur Umsetzung: schnelle, übersichtliche Websites mit mobil optimiertem Layout und klaren Kontaktwegen.', tech: 'Astro · React · CMS', icon: 'M4 19V5h16v14H4zm0-10h16m-10 5 2-2 2 2m-2-2v5' },
+  { title: 'Bugfixing & Integration', text: 'Fehler systematisch analysieren, bestehende Anwendungen verbessern und Daten aus APIs oder Drittsystemen sauber integrieren.', tech: 'REST · GraphQL · Debugging', icon: 'M9 4h6v4H9zm-2 4h10v10H7zm0 3H3m14 0h4M7 15H3m14 0h4M10 18v3m4-3v3' },
+  { title: 'Performance & technische SEO', text: 'Ladezeiten, Ressourcen, Core Web Vitals und technische Suchmaschinenoptimierung gezielt untersuchen und verbessern.', tech: 'Lighthouse · Web Vitals', icon: 'M4 17a8 8 0 1 1 16 0M12 17l4-6M6 17h12' },
+  { title: 'Barrierefreiheit', text: 'Semantisches HTML, Tastaturbedienung, Kontraste und verständliche Interaktionen prüfen und im Frontend verbessern.', tech: 'WCAG · Semantik · Usability', icon: 'M12 3v2m-8 3 8 2 8-2m-8 2v5m0 0-5 6m5-6 5 6' },
+];
+const steps = [
+  { title: 'Vorhaben klären', text: 'Wir besprechen dein Ziel, den aktuellen Stand und was zuerst verbessert werden soll.' },
+  { title: 'Umfang vereinbaren', text: 'Du erhältst einen nachvollziehbaren Vorschlag. Kleine Aufgaben oder längere Projektmitarbeit – passend zu deinem Budget.' },
+  { title: 'Umsetzen & prüfen', text: 'Die Umsetzung erfolgt in klaren Schritten, mit nachvollziehbaren Ergebnissen und einer sauberen Übergabe.' },
 ];
 ---
-<BaseLayout title="Ulugbek Kobulov – Frontend-Entwickler" description="Ulugbek Kobulov entwickelt responsive Webanwendungen mit React und TypeScript. Projekte und berufliche Beiträge aus Frontend, Fullstack, WordPress und API-Integration." home>
+<BaseLayout title="Ulugbek Kobulov – Freelancer für React, TypeScript & WordPress" description="Freelance Frontend & Fullstack Developer für Webanwendungen, WordPress-Updates, Website-Relaunches, Bugfixing, SEO und Performance. Remote für Unternehmen und Agenturen in Deutschland und der Schweiz." home>
   <Hero />
-  <section class="section shell" aria-labelledby="capabilities" data-reveal>
-    <SectionHeading id="capabilities" title="Was ich umsetze" />
-    <div class="capability-grid">
-      {capabilities.map(({title, text, href, example, icon}) => <article>
-        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" width="26" height="26"><path d={icon} /></svg>
-        <h3>{title}</h3>
-        <p>{text}</p>
-        <a class="text-link" href={href}>{example} <span aria-hidden="true">↗</span></a>
-      </article>)}
-    </div>
-  </section>
-  <section class="section shell" aria-labelledby="work-heading" data-reveal>
-    <SectionHeading id="work-heading" title="Ausgewählte Arbeiten" description="Eigene Anwendungen und Beiträge aus meiner beruflichen Praxis." href="/projekte/" linkText="Alle Projekte" />
-    <div class="work-grid">
+  <section class="section shell" id="arbeiten" aria-labelledby="work-heading">
+    <SectionHeading id="work-heading" title="Ausgewählte Arbeiten" description="Eigenprojekte zum Ausprobieren und technische Beiträge aus meiner beruflichen Praxis." href="/projekte/" linkText="Alle Projekte" />
+    {flagship && <article class="feature-project">
+      <div class="feature-project-media">
+        <ProjectPreview screenshot={flagship.data.screenshot} alt={flagship.data.screenshotAlt} detail />
+      </div>
+      <div class="feature-project-copy">
+        <p class="project-label">Eigenprojekt · KI-gestützt · Interaktive Demo</p>
+        <h3>{flagship.data.title}</h3>
+        <p>{flagship.data.summary}</p>
+        <ul class="feature-points">
+          <li>Website-, Kunden- und Aufgabenverwaltung</li>
+          <li>REST-API mit SQLite und typisierter Validierung</li>
+          <li>Automatisierte Tests, CI und öffentlicher Quellcode</li>
+        </ul>
+        <ul class="tags" aria-label="Technologien">{flagship.data.technologies.slice(0, 5).map((tech) => <li>{tech}</li>)}</ul>
+        <div class="actions">
+          <a class="button button-primary" href={getSafeProjectLinks(flagship.data).demoUrl}>Live-Demo <span aria-hidden="true">↗</span></a>
+          <a class="button button-outline" href="/projekte/siteops-control-center/">Projektbericht</a>
+        </div>
+        <a class="text-link" href={flagship.data.repositoryUrl}>Quellcode ansehen <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>}
+    <div class="work-grid featured-work">
       {selected.map((entry) => <ProjectCard entry={entry} />)}
     </div>
   </section>
+  <section class="section shell" id="leistungen" aria-labelledby="services-heading">
+    <SectionHeading id="services-heading" title="Wobei ich dich unterstützen kann" description="Für einzelne Aufgaben, Websites und Webanwendungen sowie als flexible Unterstützung für dein Entwicklungsteam." />
+    <div class="service-grid">
+      {services.map(({title, text, tech, icon}) => <article class="service-card">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="32" height="32"><path d={icon} /></svg>
+        <h3>{title}</h3>
+        <p>{text}</p>
+        <span class="service-tech">{tech}</span>
+      </article>)}
+    </div>
+  </section>
+  <section class="section shell" aria-labelledby="collaboration-heading">
+    <SectionHeading id="collaboration-heading" title="Zusammenarbeit ohne Umwege" />
+    <div class="collaboration-grid">
+      {steps.map(({title,text},index) => <article><span aria-hidden="true" class="step-number">0{index+1}</span><h3>{title}</h3><p>{text}</p></article>)}
+    </div>
+    <div class="engagement-note"><p><strong>Auch bei kleinen Budgets:</strong> Lass uns mit dem wichtigsten Arbeitspaket starten. Für Agenturen und Entwicklungsteams bin ich ebenso offen für laufende Projektmitarbeit. Eine passende Remote-Festanstellung kommt ebenfalls infrage.</p><a class="text-link" href="/kontakt/">Vorhaben besprechen <span aria-hidden="true">↗</span></a></div>
+  </section>
   <SkillConstellation />
   <section class="section shell" aria-labelledby="career-heading">
-    <SectionHeading id="career-heading" title="Berufserfahrung" href="/erfahrung/" linkText="Zur Berufserfahrung" />
-    <ExperienceTimeline />
-  </section>
-  <section class="section shell" aria-labelledby="education-heading">
-    <SectionHeading id="education-heading" title="Weiterbildung" href="/weiterbildung/" linkText="Zur Weiterbildung" />
-    <EducationList />
+    <SectionHeading id="career-heading" title="Erfahrung aus der Praxis" description="Seit Oktober 2026 freiberuflich – davor Frontend-Entwicklung in der Medienbranche und in der B2B-Softwareentwicklung." href="/erfahrung/" linkText="Berufserfahrung ansehen" />
+    <div class="career-summary">
+      <article><p class="project-label">BZ.medien Digital GmbH</p><h3>Medien & Veranstaltungsplattformen</h3><p>Responsive Frontends, WordPress-Templates, mehrstufige Formulare und API-Integration.</p><a class="text-link" href="/projekte/bz-ticket/">Projektbeitrag ansehen ↗</a></article>
+      <article><p class="project-label">DIGITAL A-TEAM</p><h3>B2B-Webanwendungen</h3><p>React- und TypeScript-Komponenten, Ant Design, Figma und GraphQL-Datenintegration.</p><a class="text-link" href="/projekte/vertriebsbutler/">Projektbeitrag ansehen ↗</a></article>
+    </div>
   </section>
   <ContactCTA />
 </BaseLayout>

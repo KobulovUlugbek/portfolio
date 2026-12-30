@@ -5,7 +5,7 @@ import ProjectCard from '../../components/ProjectCard.astro';
 import ProjectGallery from '../../components/ProjectGallery';
 import { getPublishedProjects, projectLabel } from '../../lib/projects';
 
-const projects = await getPublishedProjects();
+const projects = (await getPublishedProjects()).filter(({data}) => !data.archived);
 const groups = [
   { id: 'personal', title: 'Eigene Projekte' },
   { id: 'employment', title: 'Berufliche Beiträge' },

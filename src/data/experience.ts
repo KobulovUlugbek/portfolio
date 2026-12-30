@@ -1,5 +1,19 @@
 export const experience = [
   {
+    company: 'Freelance · Selbstständig',
+    role: 'Frontend & Fullstack Developer',
+    start: '2026-10',
+    end: null,
+    location: 'Remote · Deutschland und Schweiz',
+    technologies: ['React', 'TypeScript', 'WordPress', 'PHP', 'Astro', 'REST API'],
+    summary: 'Freiberufliche Webentwicklung und Unterstützung für Unternehmen, Agenturen und Entwicklungsteams.',
+    details: [
+      'Schwerpunkt: Webanwendungen, Websites, WordPress-Wartung, Bugfixing und technische Optimierung.',
+      'Offen für klar abgegrenzte Arbeitspakete und längerfristige Projektmitarbeit.',
+    ],
+    projectIds: ['siteops-control-center'],
+  },
+  {
     company: 'BZ.medien Digital GmbH',
     role: 'Frontend-Entwickler',
     start: '2024-10',

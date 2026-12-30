@@ -1,13 +1,14 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import ProjectPreview from './ProjectPreview.astro';
-import { projectLabel } from '../lib/projects';
+import { projectLabel, getSafeProjectLinks } from '../lib/projects';
 interface Props {
   entry: CollectionEntry<'projects'>;
   compact?: boolean;
 }
 const { entry, compact } = Astro.props;
 const { id, data } = entry;
+const {demoUrl} = getSafeProjectLinks(data);
 const href = `/projekte/${id}/`;
 ---
 <article class:list={['project-card', { 'project-card-compact': compact }]} data-project={id}>
@@ -21,6 +22,7 @@ const href = `/projekte/${id}/`;
     </ul>
     <div class="card-actions">
       <a class="text-link" href={href} aria-label={`Details zu ${data.title}`}>Zum Projekt <span aria-hidden="true">↗</span></a>
+      {demoUrl && <a class="text-link" href={demoUrl}>Live-Demo <span aria-hidden="true">↗</span></a>}
       {compact && <button class="quick-trigger" type="button" data-quick={id} aria-label={`Kurzansicht zu ${data.title}`} hidden>Kurzansicht</button>}
     </div>
   </div>

@@ -3,30 +3,83 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageIntro from '../components/PageIntro.astro';
 import { profile } from '../data/profile';
 
-const channels = [
-  { name: 'GitHub', url: profile.github, text: 'Quellcode meiner öffentlich zugänglichen Projekte.' },
-  { name: 'LinkedIn', url: profile.linkedin, text: 'Mein berufliches Profil und meine Stationen.' },
-];
+const topics = ['React / TypeScript / Webanwendung', 'WordPress-Updates oder Wartung', 'Website-Neubau oder Relaunch', 'Bugfixing / API-Integration', 'SEO / Performance / Barrierefreiheit', 'Agentur- oder Teamunterstützung', 'Festanstellung', 'Sonstiges'];
 ---
-<BaseLayout title="Kontakt" description="Ulugbek Kobulov per E-Mail kontaktieren oder seine öffentlichen Profile bei GitHub und LinkedIn aufrufen.">
-  <PageIntro title="Kontakt" intro="Du möchtest über ein Webprojekt, eine technische Frage oder eine Zusammenarbeit sprechen? Schreib mir direkt." />
-  <div class="shell page-body contact-grid">
-    <section class="contact-email" aria-labelledby="email-title">
-      <h2 id="email-title">E-Mail</h2>
-      <p class="email-address">{profile.email}</p>
-      <div class="actions">
-        <a class="button button-primary" href={`mailto:${profile.email}`}>E-Mail schreiben <span aria-hidden="true">↗</span></a>
-        <button class="button button-outline" type="button" id="copy-email" hidden>E-Mail-Adresse kopieren</button>
-      </div>
-      <p class="copy-status" id="copy-status" role="status"></p>
+<BaseLayout title="Projekt anfragen" description="Schick Ulugbek Kobulov eine Projektanfrage für React, TypeScript, WordPress, Bugfixing, Website-Neubau oder langfristige Mitarbeit.">
+  <PageIntro title="Erzähl mir von deinem Projekt." intro="Ein konkreter Fehler, eine neue Website oder Unterstützung für dein Team? Schreib mir kurz, was du brauchst. Gemeinsam finden wir einen passenden Umfang." />
+  <div class="shell page-body inquiry-grid">
+    <section class="inquiry-card" aria-labelledby="inquiry-heading">
+      <h2 id="inquiry-heading">Projektanfrage</h2>
+      <p class="inquiry-intro">Die Angaben werden nur in deinem Browser verwendet. Das Formular öffnet einen E-Mail-Entwurf in deinem E-Mail-Programm; es versendet nichts automatisch.</p>
+      <form id="project-inquiry" data-email={profile.email}>
+        <div class="form-pair">
+          <label>Name <input name="name" type="text" autocomplete="name" required maxlength="100" placeholder="Dein Name" /></label>
+          <label>Unternehmen <span>(optional)</span><input name="company" type="text" autocomplete="organization" maxlength="100" placeholder="Firma oder Agentur" /></label>
+        </div>
+        <label>Worum geht es?
+          <select name="topic" required><option value="" disabled selected>Leistung auswählen</option>{topics.map(topic => <option>{topic}</option>)}</select>
+        </label>
+        <label>Website oder Projektlink <span>(optional)</span><input type="url" name="website" maxlength="500" placeholder="https://" /></label>
+        <div class="form-pair">
+          <label>Budgetrahmen <span>(optional)</span><select name="budget"><option>Offen / gemeinsam klären</option><option>Unter 500 €</option><option>500–1.500 €</option><option>1.500–5.000 €</option><option>Über 5.000 €</option><option>Laufende Zusammenarbeit / Stundenbasis</option></select></label>
+          <label>Start <span>(optional)</span><select name="timing"><option>Flexibel</option><option>So bald wie möglich</option><option>In den nächsten Wochen</option><option>Später</option></select></label>
+        </div>
+        <label>Was soll umgesetzt werden? <textarea name="details" required rows="5" maxlength="1500" placeholder="Ausgangslage, Ziel und wichtigste Anforderungen"></textarea></label>
+        <button class="button button-primary" id="prepare-inquiry" type="submit" hidden>E-Mail-Entwurf öffnen <span aria-hidden="true">↗</span></button>
+        <p id="inquiry-status" role="status" class="copy-status"></p>
+        <noscript><p>Ohne JavaScript erreichst du mich direkt über den E-Mail-Link.</p></noscript>
+      </form>
     </section>
-    <section class="contact-profiles" aria-labelledby="profile-title">
-      <h2 id="profile-title">Profile</h2>
-      <ul>{channels.map(({name, url, text}) => <li><a class="text-link" href={url}>{name} <span aria-hidden="true">↗</span></a><p>{text}</p></li>)}</ul>
-    </section>
+    <aside class="contact-sidebar">
+      <section class="contact-email" aria-labelledby="email-title">
+        <p class="availability"><span aria-hidden="true"></span> Verfügbar für neue Projekte</p>
+        <h2 id="email-title">Direkter Kontakt</h2>
+        <p class="email-address">{profile.email}</p>
+        <div class="actions">
+          <a class="button button-primary" href={`mailto:${profile.email}`}>E-Mail schreiben <span aria-hidden="true">↗</span></a>
+          <button class="button button-outline" type="button" id="copy-email" hidden>Adresse kopieren</button>
+        </div>
+        <p class="copy-status" id="copy-status" role="status"></p>
+      </section>
+      <section class="contact-profiles" aria-labelledby="profile-title">
+        <h2 id="profile-title">Weitere Kontaktwege</h2>
+        <ul>
+          <li><a class="text-link" href={profile.linkedin}>LinkedIn <span aria-hidden="true">↗</span></a><p>Vernetze dich mit mir und schreib mir direkt.</p></li>
+          <li><a class="text-link" href={profile.github}>GitHub <span aria-hidden="true">↗</span></a><p>Öffentliche Projekte und Quellcode.</p></li>
+        </ul>
+      </section>
+      <p class="contact-note">Remote-Zusammenarbeit in Deutschland und der Schweiz. Auch kleinere, klar abgegrenzte Arbeitspakete sind willkommen.</p>
+    </aside>
   </div>
 </BaseLayout>
 <script>
+  const form = document.querySelector<HTMLFormElement>('#project-inquiry');
+  const submit = document.querySelector<HTMLButtonElement>('#prepare-inquiry');
+  const feedback = document.querySelector('#inquiry-status');
+
+  if (form && submit && feedback) {
+    submit.hidden = false;
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const values = new FormData(form);
+      const value = (key: string) => String(values.get(key) ?? '').trim();
+      const subject = `Projektanfrage: ${value('topic')}`;
+      const body = [
+        'Hallo Ulugbek,',
+        '',
+        value('details'),
+        '',
+        `Name: ${value('name')}`,
+        `Unternehmen: ${value('company') || '–'}`,
+        `Website: ${value('website') || '–'}`,
+        `Budget: ${value('budget')}`,
+        `Start: ${value('timing')}`,
+      ].join('\n');
+      feedback.textContent = 'Dein E-Mail-Programm wird geöffnet. Bitte prüfe den Entwurf und sende ihn ab. Falls es sich nicht öffnet, nutze direkt die E-Mail-Adresse.';
+      window.location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    });
+  }
+
   const button = document.querySelector<HTMLButtonElement>('#copy-email');
   const address = document.querySelector('.email-address')?.textContent?.trim();
   const status = document.querySelector('#copy-status');

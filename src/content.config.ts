@@ -20,6 +20,7 @@ const projects = defineCollection({
     preview: z.string().optional(),
     screenshot: z.string().optional(),
     screenshotAlt: z.string().optional(),
+    gallery: z.array(z.object({ file: z.string(), alt: z.string(), caption: z.string() })).default([]),
     previewType: z.enum(["original-illustration", "owner-image", "none"]).default("original-illustration"),
     repositoryUrl: z.string().url().optional(),
     demoUrl: z.string().url().optional(),

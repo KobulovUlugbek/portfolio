@@ -10,7 +10,7 @@ import { getPublishedProjects, getSafeProjectLinks } from '../lib/projects';
 
 const projects = await getPublishedProjects();
 const flagship = projects.find(({ id }) => id === 'clientbridge-portal');
-const selected = ['siteops-control-center', 'bz-ticket', 'vertriebsbutler'].flatMap((id) => projects.filter((entry) => entry.id === id));
+const selected = ['morrow-commerce', 'siteops-control-center', 'bz-ticket'].flatMap((id) => projects.filter((entry) => entry.id === id));
 const services = [
   { title: 'Webanwendungen & Frontend', text: 'Responsive, zugängliche Benutzeroberflächen, Dashboards und komplexe B2B-Anwendungen mit React, TypeScript, Angular oder Astro.', tech: 'React · TypeScript · Angular', icon: 'M3 5h18v14H3zM3 9h18m-12 3-2 2 2 2m6-4 2 2-2 2' },
   { title: 'WordPress & CMS', text: 'Updates, technische Wartung, individuelle Templates, Formulare und gezielte Erweiterungen bestehender WordPress-Websites.', tech: 'WordPress · PHP · JavaScript', icon: 'M4 5h16v14H4zM4 9h16m-11 0v10m3-7h5m-5 3h5' },

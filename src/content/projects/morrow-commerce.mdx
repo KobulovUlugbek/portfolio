@@ -1,0 +1,62 @@
+---
+title: Morrow Commerce – E-Commerce-Plattform
+summary: Interaktiver Onlineshop für Arbeitsplatz und Wohnen mit Produktsuche, Warenkorb, Bestellsimulation, Lagerverwaltung und Admin-Dashboard. KI-gestütztes Eigenprojekt mit fiktiven Daten.
+projectType: personal
+category: fullstack
+role: KI-gestütztes Eigenprojekt · Fullstack-Referenz
+myContribution: "Eigenständiges Referenzprojekt mit KI-Unterstützung: responsives React-Frontend, typisiertes Domänenmodell, REST-API, SQLite-Datenhaltung, Bestellprozesse und automatisierte Tests."
+technologies:
+- React
+- TypeScript
+- Node.js
+- SQLite
+- REST API
+- Vite
+- Playwright
+- GitHub Actions
+published: true
+featured: true
+archived: false
+order: 1
+screenshot: morrow-shop.webp
+screenshotAlt: "Tatsächliche Desktop-Browseransicht des Morrow-Shops mit Produktkatalog, Filtern und fiktiven Produktbildern"
+gallery:
+- file: morrow-admin.webp
+  alt: "Echte Desktop-Browseraufnahme des Admin-Dashboards mit Lagerbestand und simulierten Bestellungen"
+  caption: "Admin-Demo: Bestellstatus und Lagerbestand · tatsächliche Testaufnahme"
+- file: morrow-mobile.webp
+  alt: "Tatsächliche mobile Browseransicht des Morrow-Produktkatalogs"
+  caption: "Mobile Shop-Ansicht (390 Pixel) · tatsächliche Testaufnahme"
+previewType: owner-image
+repositoryUrl: https://github.com/KobulovUlugbek/morrow-commerce
+demoUrl: https://kobulovulugbek.github.io/morrow-commerce/
+demoVerified: true
+officialUrlVerified: false
+sourceBasis: Own public repository, verified GitHub Actions run 52839852540 and public Pages demo
+---
+
+## Ausgangspunkt
+
+Ein Shop braucht mehr als ansprechende Produktbilder: Suche, nachvollziehbare Preisberechnung, Bestandsprüfung und ein zuverlässiger Bestellablauf müssen zusammen funktionieren. Morrow Commerce zeigt diese Abläufe anhand eines fiktiven Sortiments.
+
+## Funktionen
+
+- Produktkatalog mit Kategorien, Suche, Sortierung, Bestandsfilter und Produktdetails
+- Warenkorb mit Mengenprüfung, Rabattcode und Versandberechnung
+- Simulierter Bestellprozess, Bestellübersicht und lokale Browserpersistenz
+- Admin-Dashboard mit Bestellstatus, Kennzahlen, Filter und Bestandsverwaltung
+- Stornierung mit Rückbuchung des Lagerbestands
+
+## Architektur und technische Entscheidungen
+
+React, TypeScript und Vite bilden das Frontend. Ein unabhängiges, typisiertes Domänenmodell prüft Artikelmengen, berechnet Preise in Integer-Cents und steuert Bestellstatus und Idempotenz. Die separate lokale REST-API läuft auf Node.js und speichert den Zustand transaktional in SQLite. Sie prüft Bestellungen serverseitig; administrative Endpunkte sind durch ein lokales Token geschützt.
+
+Die öffentliche statische Demo führt dieselbe fachliche Logik im Browser aus und verwendet fiktive Daten. Die lokale API kann separat gestartet werden; die öffentliche Demo ist nicht an diese API angeschlossen.
+
+## Qualität und Nachweis
+
+Im [erfolgreichen GitHub-Actions-Lauf](https://github.com/KobulovUlugbek/morrow-commerce/actions/runs/52839852540) wurden TypeScript, zehn Domänen- und API-Tests, der Produktionsbuild und fünf responsive Browserprüfungen (320, 390, 768, 1024 und 1440 Pixel) erfolgreich ausgeführt. Die Testfälle umfassen Produktsuche, Warenkorb, Rabatt, Checkout, Bestellstatus, Rückbuchung und Persistenz. Die Screenshots stammen aus den tatsächlich gerenderten Browseransichten.
+
+## Status und Grenzen
+
+Morrow Commerce ist ein KI-gestütztes Eigenprojekt, kein Kundenauftrag und kein produktiver Shop. Produkte und Preise sind fiktiv, die Produktbilder KI-generiert. Es werden keine echten Bestellungen oder Zahlungen ausgelöst. Für einen echten Shop wären unter anderem Authentifizierung, Zahlungsintegration, Versand-, Steuer- und Datenschutzanforderungen, Betriebsüberwachung und ein Security-Review notwendig.

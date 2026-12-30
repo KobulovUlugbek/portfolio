@@ -1,0 +1,56 @@
+---
+title: ClientBridge – B2B-Kundenportal
+summary: Interaktives Partner- und Kundenportal mit Projektübersicht, Anfragen, Freigabeprozessen und Meilensteinen. Eigenständiges, KI-gestütztes Fullstack-Referenzprojekt mit fiktiven Daten.
+projectType: personal
+category: fullstack
+role: KI-gestütztes Eigenprojekt · Fullstack-Referenz
+myContribution: "Eigenständiges Referenzprojekt mit KI-Unterstützung: Next.js-Frontend, typisiertes Domänenmodell, REST-API, PostgreSQL-Datenmodell, Rollen- und Mandantentrennung sowie automatisierte Tests."
+technologies:
+- Next.js
+- React
+- TypeScript
+- PostgreSQL
+- REST API
+- Node.js
+- Docker
+- Playwright
+- GitHub Actions
+published: true
+featured: true
+archived: false
+order: 0
+screenshot: clientbridge-dashboard.webp
+screenshotAlt: "Tatsächliche Browseransicht von ClientBridge: Projektstatus, Meilensteinfortschritt, Kundenanfragen und ausstehende Freigaben mit fiktiven Daten"
+previewType: owner-image
+repositoryUrl: https://github.com/KobulovUlugbek/clientbridge-portal
+demoUrl: https://kobulovulugbek.github.io/clientbridge-portal/
+demoVerified: true
+officialUrlVerified: false
+sourceBasis: Own public repository, verified GitHub Actions run 52836250759 and public Pages demo
+---
+
+## Ausgangspunkt
+
+Agenturen und Auftraggeber brauchen einen gemeinsamen Überblick über Projektfortschritt, offene Anforderungen und Entscheidungen. ClientBridge demonstriert, wie sich diese Abläufe in einem zentralen Kundenportal organisieren lassen.
+
+## Funktionen
+
+- Projektübersicht mit abgeleiteten Kennzahlen und Meilensteinfortschritt
+- Anfragen anlegen, suchen, filtern, bearbeiten und kommentieren
+- Liefergegenstände freigeben, Änderungen anfordern und neue Versionen einreichen
+- Rollen für Agentur und Kunde mit nachvollziehbaren Zustandsübergängen
+- Aktivitätsverlauf und Versionskontrolle bei parallelen Änderungen
+
+## Architektur und technische Entscheidungen
+
+Die Oberfläche ist mit Next.js, React und TypeScript umgesetzt. Ein typisiertes Domänenmodell definiert Statusübergänge und Rollenregeln. In einem lokalen API-Modus persistiert PostgreSQL die Daten in mandantengebundenen Tabellen; Session-Cookies, Passwort-Hashing, Eingabeprüfung und transaktionale Schreibvorgänge sind Teil der Referenz. Eine optimistische Versionskontrolle verhindert das unbemerkte Überschreiben konkurrierender Änderungen.
+
+Die öffentliche Version ist ein statischer Export mit fiktiven Daten und lokaler Browserspeicherung. Die REST-API und Datenbank lassen sich separat in einer lokalen Testumgebung starten.
+
+## Qualität und Nachweis
+
+Der [erfolgreiche GitHub-Actions-Lauf](https://github.com/KobulovUlugbek/clientbridge-portal/actions/runs/52836250759) prüfte TypeScript, elf Domänen- und Authentifizierungstests, den PostgreSQL-Integrationstest sowie den Next.js-Produktionsbuild. Vier Playwright-Prüfungen bei 390, 768, 1024 und 1440 Pixeln bestätigten Navigation, Anfragen, Kommentare, Freigaben und lokale Persistenz. Der Projekt-Screenshot stammt aus diesem tatsächlichen Testlauf.
+
+## Status und Grenzen
+
+ClientBridge ist ein KI-gestütztes Eigenprojekt, kein Kundenauftrag und kein produktiv eingesetztes Kundenportal. In der öffentlichen Demo ist der Rollenwechsel eine Simulation, keine echte Anmeldung. Der lokale API-Modus ist nicht für einen öffentlichen Produktionsbetrieb konfiguriert. Für einen echten Einsatz wären unter anderem ein vollständiger Authentifizierungs- und Berechtigungsprozess, TLS, Betriebsüberwachung und ein Security-Review erforderlich.

@@ -9,8 +9,8 @@ import ContactCTA from '../components/ContactCTA.astro';
 import { getPublishedProjects, getSafeProjectLinks } from '../lib/projects';
 
 const projects = await getPublishedProjects();
-const flagship = projects.find(({ id }) => id === 'siteops-control-center');
-const selected = ['bz-ticket', 'vertriebsbutler', 'flowdesk-kanban'].flatMap((id) => projects.filter((entry) => entry.id === id));
+const flagship = projects.find(({ id }) => id === 'clientbridge-portal');
+const selected = ['siteops-control-center', 'bz-ticket', 'vertriebsbutler'].flatMap((id) => projects.filter((entry) => entry.id === id));
 const services = [
   { title: 'Webanwendungen & Frontend', text: 'Responsive, zugängliche Benutzeroberflächen, Dashboards und komplexe B2B-Anwendungen mit React, TypeScript, Angular oder Astro.', tech: 'React · TypeScript · Angular', icon: 'M3 5h18v14H3zM3 9h18m-12 3-2 2 2 2m6-4 2 2-2 2' },
   { title: 'WordPress & CMS', text: 'Updates, technische Wartung, individuelle Templates, Formulare und gezielte Erweiterungen bestehender WordPress-Websites.', tech: 'WordPress · PHP · JavaScript', icon: 'M4 5h16v14H4zM4 9h16m-11 0v10m3-7h5m-5 3h5' },
@@ -38,14 +38,14 @@ const steps = [
         <h3>{flagship.data.title}</h3>
         <p>{flagship.data.summary}</p>
         <ul class="feature-points">
-          <li>Website-, Kunden- und Aufgabenverwaltung</li>
-          <li>REST-API mit SQLite und typisierter Validierung</li>
-          <li>Automatisierte Tests, CI und öffentlicher Quellcode</li>
+          <li>Projektübersicht, Kundenanfragen und Freigabeprozesse</li>
+          <li>REST-API mit PostgreSQL, Rollen und Mandantentrennung</li>
+          <li>Automatisierte Datenbank- und Browser-Tests</li>
         </ul>
         <ul class="tags" aria-label="Technologien">{flagship.data.technologies.slice(0, 5).map((tech) => <li>{tech}</li>)}</ul>
         <div class="actions">
           <a class="button button-primary" href={getSafeProjectLinks(flagship.data).demoUrl}>Live-Demo <span aria-hidden="true">↗</span></a>
-          <a class="button button-outline" href="/projekte/siteops-control-center/">Projektbericht</a>
+          <a class="button button-outline" href={`/projekte/${flagship.id}/`}>Projektbericht</a>
         </div>
         <a class="text-link" href={flagship.data.repositoryUrl}>Quellcode ansehen <span aria-hidden="true">↗</span></a>
       </div>

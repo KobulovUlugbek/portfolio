@@ -1,0 +1,66 @@
+---
+title: Meridian Workplan – Ressourcen- und Projektplanung
+summary: Interaktive Agenturplanung mit Wochenkapazitäten, Überbuchungswarnungen, Projektbudgets, Zeiterfassung und CSV-Export. KI-gestütztes Fullstack-Eigenprojekt mit fiktiven Daten.
+projectType: personal
+category: fullstack
+role: KI-gestütztes Eigenprojekt · Fullstack-Referenz
+myContribution: "Eigenständiges Referenzprojekt mit KI-Unterstützung: responsives React-/TypeScript-Frontend, typisiertes Domänenmodell, SQLite-REST-API mit Versionsprüfung, Zeit- und Budgetberechnung und automatisierte Tests."
+technologies:
+- React
+- TypeScript
+- Node.js
+- SQLite
+- REST API
+- Vite
+- Playwright
+- GitHub Actions
+published: true
+featured: true
+archived: false
+order: 3
+screenshot: meridian-overview-1440.webp
+screenshotAlt: "Tatsächliche Desktop-Browseransicht des Meridian-Dashboards mit Teamauslastung, überbuchter Person, Projektverteilung und Budgetübersicht"
+gallery:
+- file: meridian-capacity.webp
+  alt: "Echte Browseransicht der editierbaren Ressourcenmatrix mit Projektzuweisungen und Wochenstunden"
+  caption: "Kapazitätsmatrix und individuelle Auslastung · echte Testaufnahme"
+- file: meridian-projects.webp
+  alt: "Tatsächliche Browseransicht der Projektbudgets mit Status und geplanten Kosten"
+  caption: "Projektbudgets und Statusverwaltung · echte Testaufnahme"
+- file: meridian-timesheet.webp
+  alt: "Tatsächliche Browseransicht der Zeitbuchungen mit CSV-Export"
+  caption: "Zeiterfassung mit validierten Eingaben · echte Testaufnahme"
+- file: meridian-overview-390.webp
+  alt: "Tatsächliche mobile Browseransicht von Meridian Workplan"
+  caption: "Mobile Übersicht (390 Pixel) · echte Testaufnahme"
+previewType: owner-image
+repositoryUrl: https://github.com/KobulovUlugbek/meridian-workplan
+demoUrl: https://kobulovulugbek.github.io/meridian-workplan/
+demoVerified: true
+officialUrlVerified: false
+sourceBasis: Own public repository, verified GitHub Actions run 52908938563 and public Pages demo
+---
+
+## Ausgangspunkt
+
+Agenturen und kleine Entwicklungsteams müssen mehrere Projekte parallel planen, ohne einzelne Teammitglieder zu überbuchen. Meridian Workplan verbindet die Wochenplanung mit Budgetkennzahlen und nachvollziehbaren Zeitbuchungen. Dadurch ist sichtbar, welche Personen noch Kapazität haben und wie sich erfasste Stunden auf die Projektkosten auswirken.
+
+## Funktionen
+
+- Wochenübersicht mit abgeleiteter Teamauslastung, aktiven Projekten, Zeitbuchungen und Budgetverbrauch
+- Editierbare Ressourcenmatrix pro Projekt und Person mit expliziter Überbuchungswarnung
+- Projektanlage, Statusverwaltung, Suche und Kostenübersicht
+- Zeitbuchungen mit Eingabevalidierung, Tageslimit und CSV-Export
+- Browserpersistenz für die öffentliche Demo und separater lokaler SQLite-API-Modus
+
+## Architektur und technische Entscheidungen
+
+React und TypeScript bilden die interaktive Oberfläche; ein gemeinsames typisiertes Domänenmodell validiert Änderungen und berechnet die Kennzahlen aus den gespeicherten Zuweisungen und Zeitbuchungen. Die lokale Node.js-API nutzt SQLite und optimistische Versionskontrolle. Veraltete Schreibvorgänge werden mit HTTP 409 abgelehnt. Die API bindet nur an die lokale Loopback-Adresse und dient ausschließlich Entwicklungs- und Integrationszwecken.
+
+## Qualität und Nachweis
+
+Der [verifizierte GitHub-Actions-Lauf](https://github.com/KobulovUlugbek/meridian-workplan/actions/runs/52908938563) hat TypeScript, elf Domänen- und API-Tests, den Produktionsbuild sowie Browserabläufe bei 320, 390, 768, 1024 und 1440 Pixeln bestanden. Die Tests prüfen unter anderem Stunden- und Budgetberechnung, Eingabevalidierung, SQLite-Persistenz, Versionskonflikte, Ressourcenbearbeitung, Projektanlage, Zeiterfassung und CSV-Export. Alle Projektbilder stammen aus tatsächlichen Browserprüfungen.
+
+## Status und Grenzen
+
+Meridian Workplan ist ein KI-gestütztes Eigenprojekt und keine produktive SaaS-Installation oder Kundenreferenz. Die öffentliche Demo verwendet fiktive Daten und speichert Änderungen ausschließlich im Browser. Die separate lokale API besitzt keine Mehrbenutzer-Authentifizierung und darf nicht öffentlich betrieben werden. Für einen produktiven Einsatz wären unter anderem Mandantentrennung, Rollenberechtigungen, revisionssichere Buchungen, Datenschutzkonzept, Lasttests und ein unabhängiger Security-Review notwendig.
